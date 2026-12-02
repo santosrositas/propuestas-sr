@@ -1,5 +1,6 @@
 /* =========================================================
-   Red Ambiental — Interacción y Motion (Propuesta SR)
+   Red Ambiental — Motor Interactivo y Motion (Propuesta SR v2)
+   Soporta las 13 páginas rediseñadas con 0 dependencias
    ========================================================= */
 (() => {
   'use strict';
@@ -26,7 +27,7 @@
   };
 
   /* ---------------------------------------------------------
-     Tema claro / oscuro con expansión circular (View Transitions)
+     Tema claro / oscuro institucional (expansión circular)
      --------------------------------------------------------- */
   const themeBtn = $('.theme');
   const effectiveTheme = () => root.dataset.theme || (mqDark.matches ? 'dark' : 'light');
@@ -69,7 +70,7 @@
     if (!cv || !hero || !cv.getContext) return { recolor() {} };
     const ctx = cv.getContext('2d');
     let W = 0, H = 0, dpr = 1, gap = 30, pts = [];
-    let ink = '16,21,32', acc = '0,61,165';
+    let ink = '0,61,165', acc = '132,189,0';
     let mx = -9999, my = -9999, tx = -9999, ty = -9999, power = 0, targetPower = 0;
     let running = false, visible = true, raf = 0, t0 = performance.now();
 
@@ -96,32 +97,32 @@
       mx = lerp(mx, tx, 0.14); my = lerp(my, ty, 0.14);
       power = lerp(power, targetPower, 0.08);
       ctx.clearRect(0, 0, W, H);
-      const R = 170;
+      const R = 175;
       ctx.beginPath();
       const hot = [];
       for (let i = 0; i < pts.length; i += 2) {
         let x = pts[i], y = pts[i + 1];
-        const w = Math.sin(x * 0.011 + t * 0.0005) * Math.cos(y * 0.014 - t * 0.00042);
-        const r = 0.65 + (w + 1) * 0.48;
+        const w = Math.sin(x * 0.011 + t * 0.00055) * Math.cos(y * 0.014 - t * 0.00045);
+        const r = 0.7 + (w + 1) * 0.5;
         const dx = x - mx, dy = y - my;
         const dist = Math.hypot(dx, dy);
         if (power > 0.01 && dist < R) {
           let f = 1 - dist / R;
           f = f * f * (3 - 2 * f) * power;
-          const push = f * 11 / (dist || 1);
+          const push = f * 12 / (dist || 1);
           x += dx * push; y += dy * push;
-          hot.push(x, y, r + f * 2.3, f);
+          hot.push(x, y, r + f * 2.5, f);
           continue;
         }
         ctx.moveTo(x + r, y);
         ctx.arc(x, y, r, 0, Math.PI * 2);
       }
-      ctx.fillStyle = `rgba(${ink},.15)`;
+      ctx.fillStyle = `rgba(${ink},.14)`;
       ctx.fill();
       for (let i = 0; i < hot.length; i += 4) {
         ctx.beginPath();
         ctx.arc(hot[i], hot[i + 1], hot[i + 2], 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${acc},${(0.22 + hot[i + 3] * 0.68).toFixed(3)})`;
+        ctx.fillStyle = `rgba(${acc},${(0.28 + hot[i + 3] * 0.72).toFixed(3)})`;
         ctx.fill();
       }
       if (!once && running) raf = requestAnimationFrame(frame);
@@ -158,43 +159,115 @@
   }
   if (root.classList.contains('is-intro')) {
     try { sessionStorage.setItem('ra-intro', '1'); } catch (e) {}
-    setTimeout(ready, 1100);
-    setTimeout(() => root.classList.remove('is-intro'), 1850);
+    setTimeout(ready, 1000);
+    setTimeout(() => root.classList.remove('is-intro'), 1750);
   } else {
     requestAnimationFrame(ready);
   }
 
   /* ---------------------------------------------------------
-     Hero: galería interactiva de 4 pilares
+     Cursor institucional personalizado (desktop fine pointer)
      --------------------------------------------------------- */
-  const heroStage = $('[data-hero-stage]');
-  if (heroStage) {
-    const panes = $$('.hpane', heroStage);
-    const activate = target => {
-      panes.forEach(p => p.classList.toggle('is-active', p === target));
-    };
-    panes.forEach(pane => {
-      pane.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') activate(pane); });
-      pane.addEventListener('click', () => activate(pane));
-      pane.addEventListener('focus', () => activate(pane));
+  if (mqFine.matches && !reduce) {
+    const cur = d.createElement('div');
+    cur.className = 'cursor';
+    cur.setAttribute('aria-hidden', 'true');
+    cur.innerHTML = '<span class="cursor__dot"></span><span class="cursor__ring"><em class="cursor__label"></em></span>';
+    d.body.append(cur);
+    d.body.classList.add('has-cursor');
+    const dot = $('.cursor__dot', cur);
+    const ring = $('.cursor__ring', cur);
+    const label = $('.cursor__label', cur);
+    let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+
+    addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
+    }, { passive: true });
+    addEventListener('mousedown', () => cur.classList.add('is-down'));
+    addEventListener('mouseup', () => cur.classList.remove('is-down'));
+    (function follow() {
+      rx += (mx - rx) * 0.18;
+      ry += (my - ry) * 0.18;
+      ring.style.transform = `translate3d(${rx.toFixed(1)}px,${ry.toFixed(1)}px,0)`;
+      requestAnimationFrame(follow);
+    })();
+    d.addEventListener('mouseover', e => {
+      if (!(e.target instanceof Element)) return;
+      const lbl = e.target.closest('[data-cursor]');
+      const inter = e.target.closest('a, button, .sol-card, .icard, .mfilter, .hthumb');
+      cur.classList.toggle('is-label', !!lbl);
+      cur.classList.toggle('is-hover', !!inter && !lbl);
+      label.textContent = lbl ? lbl.dataset.cursor : '';
     });
+  }
+
+  /* ---------------------------------------------------------
+     Hero interactivo: 4 fotografías oficiales con dock
+     --------------------------------------------------------- */
+  const heroVisual = $('[data-hero-deck]');
+  if (heroVisual) {
+    const slides = $$('.hslide', heroVisual);
+    const thumbs = $$('.hthumb', heroVisual);
+    let hIdx = 0, hTimer = 0;
+
+    function setHero(n) {
+      hIdx = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('is-active', i === hIdx));
+      thumbs.forEach((t, i) => {
+        t.classList.toggle('is-active', i === hIdx);
+        t.setAttribute('aria-pressed', String(i === hIdx));
+      });
+    }
+    function startHero() {
+      clearInterval(hTimer);
+      if (reduce) return;
+      hTimer = setInterval(() => { if (!d.hidden) setHero(hIdx + 1); }, 4800);
+    }
+    thumbs.forEach((t, i) => {
+      t.addEventListener('click', () => { setHero(i); startHero(); });
+      t.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { setHero(i); startHero(); } });
+    });
+    startHero();
+  }
+
+  /* ---------------------------------------------------------
+     Soluciones Sticky Split: sincroniza foto sticky con scroll y hover
+     --------------------------------------------------------- */
+  const solCards = $$('.sol-card');
+  const solPhotos = $$('.sol-photo');
+  if (solCards.length && solPhotos.length) {
+    const activateSol = i => {
+      solCards.forEach((c, idx) => c.classList.toggle('is-active', idx === i));
+      solPhotos.forEach((p, idx) => p.classList.toggle('is-active', idx === i));
+    };
+    solCards.forEach((card, i) => {
+      card.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') activateSol(i); });
+    });
+    const solIO = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) activateSol(solCards.indexOf(e.target));
+      });
+    }, { rootMargin: '-35% 0px -45% 0px', threshold: 0.05 });
+    solCards.forEach(c => solIO.observe(c));
   }
 
   /* ---------------------------------------------------------
      Revelados al entrar + contadores tabulares
      --------------------------------------------------------- */
   function countUp(el) {
-    const end = +el.dataset.count;
+    if (el.dataset.counted) return;
+    el.dataset.counted = '1';
+    const end = parseFloat(el.dataset.count);
     const pre = el.dataset.prefix || '';
     const suf = el.dataset.suffix || '';
     const fmt = el.dataset.format === 'comma';
-    const formatVal = n => pre + (fmt ? n.toLocaleString('en-US') : String(n)) + suf;
-    if (reduce) { el.textContent = formatVal(end); return; }
+    const formatVal = n => pre + (fmt ? Math.round(n).toLocaleString('en-US') : String(Math.round(n))) + suf;
+    if (reduce || isNaN(end)) { el.textContent = formatVal(end); return; }
     const t0 = performance.now(), dur = 1350;
     const step = now => {
       const p = clamp((now - t0) / dur);
-      const val = Math.round(end * (1 - Math.pow(1 - p, 3)));
-      el.textContent = formatVal(val);
+      el.textContent = formatVal(end * (1 - Math.pow(1 - p, 3)));
       if (p < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
@@ -210,12 +283,12 @@
         if (el.matches('[data-count]')) countUp(el);
         io.unobserve(el);
       });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.1 });
-    $$('[data-reveal]').forEach(el => io.observe(el));
+    }, { rootMargin: '0px 0px -5% 0px', threshold: 0.08 });
+    $$('[data-reveal], [data-count]').forEach(el => io.observe(el));
   }
 
   /* ---------------------------------------------------------
-     Botones magnéticos
+     Botones magnéticos + brillo radial en tarjetas
      --------------------------------------------------------- */
   if (mqFine.matches) {
     $$('[data-magnetic]').forEach(el => {
@@ -237,8 +310,7 @@
       });
     });
 
-    // Brillo radial siguiendo el cursor en tarjetas de servicio y métricas
-    $$('.scard, .mcard').forEach(card => {
+    $$('.sol-card').forEach(card => {
       card.addEventListener('pointermove', e => {
         const r = card.getBoundingClientRect();
         card.style.setProperty('--mx', `${(e.clientX - r.left).toFixed(0)}px`);
@@ -259,7 +331,7 @@
   const menu = $('#menu');
   const progressBar = $('.nav__progress');
   let menuOpen = false;
-  let activeNav = navItems[0] || null;
+  const activeNav = $('.nav__item.is-active') || navItems[0] || null;
 
   function movePill(el) {
     if (!pill || !el || !navLinksWrap) { if (pill) pill.style.setProperty('--po', 0); return; }
@@ -270,13 +342,8 @@
     pill.style.setProperty('--pw', `${r.width.toFixed(1)}px`);
     pill.style.setProperty('--po', 1);
   }
-
-  navItems.forEach(item => {
-    item.addEventListener('pointerenter', () => movePill(item));
-  });
-  if (navLinksWrap) {
-    navLinksWrap.addEventListener('pointerleave', () => movePill(activeNav));
-  }
+  navItems.forEach(item => item.addEventListener('pointerenter', () => movePill(item)));
+  if (navLinksWrap) navLinksWrap.addEventListener('pointerleave', () => movePill(activeNav));
 
   function closeDropdowns(except = null) {
     dds.forEach(dd => {
@@ -289,35 +356,17 @@
   dds.forEach(dd => {
     const trig = $('.nav__trigger', dd);
     let closeT = 0;
-    const open = () => {
-      clearTimeout(closeT);
-      closeDropdowns(dd);
-      dd.classList.add('is-open');
-      if (trig) trig.setAttribute('aria-expanded', 'true');
-    };
-    const close = () => {
-      dd.classList.remove('is-open');
-      if (trig) trig.setAttribute('aria-expanded', 'false');
-    };
+    const open = () => { clearTimeout(closeT); closeDropdowns(dd); dd.classList.add('is-open'); if (trig) trig.setAttribute('aria-expanded', 'true'); };
+    const close = () => { dd.classList.remove('is-open'); if (trig) trig.setAttribute('aria-expanded', 'false'); };
     dd.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') open(); });
-    dd.addEventListener('pointerleave', e => {
-      if (e.pointerType === 'mouse') closeT = setTimeout(close, 160);
-    });
-    if (trig) {
-      trig.addEventListener('click', e => {
-        e.stopPropagation();
-        dd.classList.contains('is-open') ? close() : open();
-      });
-    }
+    dd.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') closeT = setTimeout(close, 160); });
+    if (trig) trig.addEventListener('click', e => { e.stopPropagation(); dd.classList.contains('is-open') ? close() : open(); });
   });
   d.addEventListener('click', e => {
     if (!(e.target instanceof Element) || !e.target.closest('[data-dd]')) closeDropdowns();
   });
   d.addEventListener('keydown', e => {
-    if (e.key === 'Escape') {
-      closeDropdowns();
-      if (menuOpen) setMenu(false);
-    }
+    if (e.key === 'Escape') { closeDropdowns(); if (menuOpen) setMenu(false); }
   });
 
   function setMenu(open) {
@@ -338,7 +387,7 @@
   if (menu) $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
 
   /* ---------------------------------------------------------
-     Flotilla: manifiesto palabra por palabra + convoy reactivo al scroll
+     Loop de scroll: marquesina, flotilla sticky, clip-path impacto
      --------------------------------------------------------- */
   const promiseEl = $('[data-words]');
   if (promiseEl) {
@@ -346,179 +395,152 @@
     promiseEl.textContent = '';
     words.forEach((w, i) => {
       const sp = d.createElement('span');
-      sp.className = 'w';
-      sp.textContent = w;
+      sp.className = 'w'; sp.textContent = w;
       promiseEl.append(sp);
       if (i < words.length - 1) promiseEl.append(' ');
     });
   }
 
-  const flotillaSec = $('#flotilla');
-  let fpCur = 0.5, lastY = scrollY, scheduled = false;
+  const ribbonTrack = $('.ribbon-track');
+  const flotillaPin = $('#flotillaPin');
+  const flotillaBox = $('#flotilla');
+  const impactStage = $('#impactStage');
+  let fpCur = 0.5, marqX = 0, vel = 0, lastY = scrollY;
 
-  function onScrollFrame() {
-    scheduled = false;
+  function rafLoop() {
     const y = scrollY;
     const dy = y - lastY;
     const vh = innerHeight;
 
-    // Barra flotante
+    // Nav ocultar / mostrar
     if (!menuOpen && nav) {
       if (y > 220 && dy > 4) { nav.classList.add('is-hidden'); closeDropdowns(); }
       else if (dy < -4 || y < 220) nav.classList.remove('is-hidden');
     }
 
-    // Progreso de lectura (fallback si el navegador no soporta scroll-timeline)
+    // Progreso de lectura
     if (!supportsScrollTL && progressBar) {
       const max = d.documentElement.scrollHeight - vh;
       progressBar.style.setProperty('--progress', max > 0 ? clamp(y / max).toFixed(4) : 0);
     }
 
-    // Flotilla: convoy + iluminación palabra por palabra
-    let keepLoop = false;
-    if (flotillaSec) {
-      const r = flotillaSec.getBoundingClientRect();
+    // Marquesina reactiva a la velocidad del scroll
+    if (ribbonTrack && !reduce) {
+      const dY = clamp(dy, -50, 50);
+      vel += (dY - vel) * 0.1;
+      marqX += 0.65 + Math.abs(vel) * 0.35;
+      const half = ribbonTrack.scrollWidth / 2;
+      if (half > 0) {
+        const x = ((marqX % half) + half) % half;
+        ribbonTrack.style.transform = `translate3d(${(-x).toFixed(1)}px,0,0)`;
+      }
+    }
+
+    // Flotilla sticky + palabra por palabra
+    if (flotillaPin && flotillaBox) {
+      const r = flotillaPin.getBoundingClientRect();
       if (r.bottom > -120 && r.top < vh + 120) {
-        const target = clamp((vh - r.top) / (vh + r.height));
-        if (reduce) fpCur = 0.5;
-        else {
-          fpCur += (target - fpCur) * 0.14;
-          if (Math.abs(target - fpCur) > 0.001) keepLoop = true;
-          else fpCur = target;
-        }
-        flotillaSec.style.setProperty('--fp', fpCur.toFixed(4));
+        const span = Math.max(1, r.height - vh);
+        const target = r.height > vh * 1.1 ? clamp(-r.top / span) : clamp((vh - r.top) / (vh + r.height));
+        fpCur = reduce ? 0.5 : fpCur + (target - fpCur) * 0.14;
+        flotillaBox.style.setProperty('--fp', fpCur.toFixed(4));
 
         if (promiseEl) {
-          const pr = promiseEl.getBoundingClientRect();
-          const p = reduce ? 1 : clamp((vh * 0.86 - pr.top) / (pr.height + vh * 0.34));
+          const p = reduce ? 1 : clamp((target - 0.05) / 0.65);
           const ws = promiseEl.children;
           const n = ws.length;
           for (let i = 0; i < n; i++) {
-            const o = 0.20 + 0.80 * clamp(p * (n + 5) - i);
+            const o = 0.22 + 0.78 * clamp(p * (n + 4) - i);
             ws[i].style.setProperty('--o', o.toFixed(3));
           }
         }
       }
     }
 
-    lastY = y;
-    if (keepLoop) { scheduled = true; requestAnimationFrame(onScrollFrame); }
-  }
-
-  function requestScroll() {
-    if (!scheduled) { scheduled = true; requestAnimationFrame(onScrollFrame); }
-  }
-  addEventListener('scroll', requestScroll, { passive: true });
-  addEventListener('resize', () => { movePill(activeNav); requestScroll(); });
-  if (d.fonts && d.fonts.ready) d.fonts.ready.then(() => movePill(activeNav));
-  addEventListener('load', () => { movePill(activeNav); requestScroll(); });
-  requestScroll();
-
-  /* ---------------------------------------------------------
-     Carrusel de servicios en móvil
-     --------------------------------------------------------- */
-  $$('[data-car]').forEach(car => {
-    const track = $('.car__track', car);
-    const btns = $$('.car__btn', car);
-    if (!track || !btns.length) return;
-    const step = () => {
-      const it = track.firstElementChild;
-      return it ? it.offsetWidth + 14 : 300;
-    };
-    const sync = () => {
-      btns.forEach(b => {
-        if (+b.dataset.dir < 0) b.disabled = track.scrollLeft <= 4;
-        else b.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
-      });
-    };
-    btns.forEach(b => b.addEventListener('click', () => {
-      track.scrollBy({ left: +b.dataset.dir * step(), behavior: reduce ? 'auto' : 'smooth' });
-    }));
-    track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
-    addEventListener('resize', sync);
-    sync();
-  });
-
-  /* ---------------------------------------------------------
-     Operación: deck interactivo de 5 capítulos + auto-avance
-     --------------------------------------------------------- */
-  const opDeck = $('[data-op-deck]');
-  if (opDeck) {
-    const items = $$('[data-op-idx]', opDeck);
-    const slides = $$('[data-op-slide]', opDeck);
-    const dotsNav = $$('[data-op-dot]', opDeck);
-    const counter = $('#opCounter');
-    const prevBtn = $('[data-op-prev]', opDeck);
-    const nextBtn = $('[data-op-next]', opDeck);
-    const stage = $('#opStage');
-    let idx = 0, timer = 0, paused = false, inView = false;
-
-    function go(n, restartTimer = true) {
-      idx = (n + items.length) % items.length;
-      items.forEach((it, i) => {
-        const on = i === idx;
-        it.classList.toggle('is-active', on);
-        it.setAttribute('aria-selected', String(on));
-        // Reinicia animación de barra de progreso limpiamente
-        const bar = $('.op__prog i', it);
-        if (on && bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
-      });
-      slides.forEach((sl, i) => sl.classList.toggle('is-active', i === idx));
-      dotsNav.forEach((dt, i) => dt.classList.toggle('is-active', i === idx));
-      if (counter) counter.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
-      if (restartTimer) schedule();
+    // Clip-path expansivo en Impacto
+    if (impactStage && !reduce) {
+      const r = impactStage.parentElement.getBoundingClientRect();
+      if (r.bottom > -100 && r.top < vh + 100) {
+        const rp = clamp((vh - r.top) / (vh * 0.72));
+        impactStage.style.setProperty('--cy', `${((1 - rp) * 6).toFixed(2)}%`);
+        impactStage.style.setProperty('--cx', `${((1 - rp) * 5).toFixed(2)}%`);
+        impactStage.style.setProperty('--cr', `${(34 - rp * 8).toFixed(1)}px`);
+      }
     }
 
+    lastY = y;
+    requestAnimationFrame(rafLoop);
+  }
+  requestAnimationFrame(rafLoop);
+  addEventListener('resize', () => movePill(activeNav));
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(() => movePill(activeNav));
+  addEventListener('load', () => movePill(activeNav));
+
+  /* ---------------------------------------------------------
+     Operación: Cinema Command Deck (5 capítulos)
+     --------------------------------------------------------- */
+  const opSec = $('[data-op-deck]');
+  if (opSec) {
+    const pills = $$('[data-op-idx]', opSec);
+    const slides = $$('[data-op-slide]', opSec);
+    const prevBtn = $('[data-op-prev]', opSec);
+    const nextBtn = $('[data-op-next]', opSec);
+    const progBar = $('.op__progress i', opSec);
+    const cinema = $('.op__cinema', opSec);
+    let idx = 0, timer = 0, paused = false, inView = false;
+
+    function go(n, restart = true) {
+      idx = (n + pills.length) % pills.length;
+      pills.forEach((p, i) => {
+        p.classList.toggle('is-active', i === idx);
+        p.setAttribute('aria-selected', String(i === idx));
+      });
+      slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+      if (progBar) { progBar.style.animation = 'none'; void progBar.offsetWidth; progBar.style.animation = ''; }
+      if (restart) schedule();
+    }
     function schedule() {
       clearTimeout(timer);
       if (reduce || paused || !inView) return;
       timer = setTimeout(() => go(idx + 1, true), 6500);
     }
-
-    items.forEach(it => {
-      it.addEventListener('click', () => go(+it.dataset.opIdx));
-      it.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(+it.dataset.opIdx); }
-      });
-    });
-    dotsNav.forEach(dt => dt.addEventListener('click', () => go(+dt.dataset.opDot)));
+    pills.forEach(p => p.addEventListener('click', () => go(+p.dataset.opIdx)));
     if (prevBtn) prevBtn.addEventListener('click', () => go(idx - 1));
     if (nextBtn) nextBtn.addEventListener('click', () => go(idx + 1));
-
-    // Swipe en el visor fotográfico
-    if (stage) {
+    if (cinema) {
       let sx = null;
-      stage.addEventListener('pointerdown', e => { sx = e.clientX; });
-      stage.addEventListener('pointerup', e => {
+      cinema.addEventListener('pointerdown', e => { sx = e.clientX; });
+      cinema.addEventListener('pointerup', e => {
         if (sx == null) return;
         const dx = e.clientX - sx; sx = null;
         if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1));
       });
     }
-
-    opDeck.addEventListener('pointerenter', () => { paused = true; opDeck.classList.add('is-paused'); clearTimeout(timer); });
-    opDeck.addEventListener('pointerleave', () => { paused = false; opDeck.classList.remove('is-paused'); schedule(); });
+    opSec.addEventListener('pointerenter', () => { paused = true; opSec.classList.add('is-paused'); clearTimeout(timer); });
+    opSec.addEventListener('pointerleave', () => { paused = false; opSec.classList.remove('is-paused'); schedule(); });
     new IntersectionObserver(([e]) => {
       inView = e.isIntersecting;
-      opDeck.classList.toggle('is-paused', !inView || paused);
+      opSec.classList.toggle('is-paused', !inView || paused);
       inView ? schedule() : clearTimeout(timer);
-    }, { threshold: 0.25 }).observe(opDeck);
+    }, { threshold: 0.2 }).observe(opSec);
   }
 
   /* ---------------------------------------------------------
-     Mapa interactivo nacional (56 ubicaciones reales de Red Ambiental)
+     Mapa interactivo nacional (56 unidades + arcos SVG animados)
      --------------------------------------------------------- */
   const mapPinsEl = $('#mapPins');
+  const mapArcsEl = $('#mapArcs');
   const mapDetail = $('#mapDetail');
   const mapFilters = $$('[data-map-filter]');
   const LOCATIONS = Array.isArray(window.RA_LOCATIONS) ? window.RA_LOCATIONS : [];
 
   if (mapPinsEl && LOCATIONS.length) {
+    const basePrefix = mapPinsEl.dataset.base || '';
     const ICONS = {
-      domiciliaria: 'assets/compartidos/m_verde.svg',
-      industrial: 'assets/compartidos/m_azul.svg',
-      residuos: 'assets/compartidos/m_rojo.svg',
-      cipres: 'assets/compartidos/m_amarillo.svg'
+      domiciliaria: `${basePrefix}assets/compartidos/m_verde.svg`,
+      industrial: `${basePrefix}assets/compartidos/m_azul.svg`,
+      residuos: `${basePrefix}assets/compartidos/m_rojo.svg`,
+      cipres: `${basePrefix}assets/compartidos/m_amarillo.svg`
     };
     const LABELS = {
       domiciliaria: 'Domiciliaria',
@@ -526,20 +548,15 @@
       residuos: 'Residuos peligrosos',
       cipres: 'CIPRES'
     };
-
     let activeFilter = null;
-    let selectedCluster = null;
 
     function clusterLocations(list) {
       const clusters = [];
-      const THRESH = 2.0; // porcentaje de proximidad en el SVG
+      const THRESH = 2.1;
       list.forEach(loc => {
         const hit = clusters.find(c => Math.hypot(c.x - loc.x, c.y - loc.y) < THRESH && (!activeFilter || c.tipo === loc.tipo));
-        if (hit) {
-          hit.items.push(loc);
-        } else {
-          clusters.push({ x: loc.x, y: loc.y, tipo: loc.tipo, items: [loc] });
-        }
+        if (hit) hit.items.push(loc);
+        else clusters.push({ x: loc.x, y: loc.y, tipo: loc.tipo, items: [loc] });
       });
       return clusters;
     }
@@ -562,9 +579,7 @@
         </div>
       `).join('');
       mapDetail.innerHTML = `
-        <div class="mapa__detail-head">
-          <span class="mapa__detail-title">${cluster.items.length > 1 ? `${cluster.items.length} unidades en esta zona` : LABELS[cluster.tipo]}</span>
-        </div>
+        <span class="mapa__detail-title">${cluster.items.length > 1 ? `${cluster.items.length} unidades en esta zona` : LABELS[cluster.tipo]}</span>
         <div class="mapa__detail-list">${rows}</div>
       `;
     }
@@ -573,12 +588,26 @@
       const filtered = activeFilter ? LOCATIONS.filter(l => l.tipo === activeFilter) : LOCATIONS;
       const clusters = clusterLocations(filtered);
       mapPinsEl.innerHTML = '';
-      selectedCluster = null;
+
+      // Arcos de conexión desde Monterrey HQ hacia los hubs activos
+      if (mapArcsEl) {
+        const hx = 585.6, hy = 260.5;
+        const paths = clusters
+          .filter(c => Math.hypot(c.x * 10.34 - hx, c.y * 6.53 - hy) > 70)
+          .slice(0, 14)
+          .map(c => {
+            const tx = c.x * 10.34, ty = c.y * 6.53;
+            const mx = (hx + tx) / 2, my = Math.min(hy, ty) - 42;
+            return `<path class="mapa__arc" d="M${hx.toFixed(1)},${hy.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)}"/>`;
+          }).join('');
+        mapArcsEl.innerHTML = paths;
+      }
 
       clusters.forEach(cl => {
         const btn = d.createElement('button');
         btn.type = 'button';
         btn.className = 'mpin';
+        btn.setAttribute('data-cursor', 'MAPA');
         btn.style.setProperty('--x', `${cl.x}%`);
         btn.style.setProperty('--y', `${cl.y}%`);
         const title = cl.items.map(i => i.nombre).join(' · ');
@@ -588,12 +617,10 @@
         btn.addEventListener('click', () => {
           $$('.mpin.is-selected', mapPinsEl).forEach(p => p.classList.remove('is-selected'));
           btn.classList.add('is-selected');
-          selectedCluster = cl;
           renderDetail(cl);
         });
         mapPinsEl.append(btn);
       });
-
       renderDetail(null);
     }
 
@@ -610,38 +637,38 @@
         renderPins();
       });
     });
-
     renderPins();
   }
 
   /* ---------------------------------------------------------
-     Video institucional: tilt 3D + visor lightbox (<dialog>)
+     Visor de video (<dialog>) + tilt 3D
      --------------------------------------------------------- */
-  const videoTrigger = $('#videoTrigger');
   const videoDialog = $('#videoDialog');
   const videoStage = $('#videoStage');
   const videoClose = $('#videoClose');
 
-  if (videoTrigger && mqFine.matches && !reduce) {
-    videoTrigger.addEventListener('pointermove', e => {
-      const r = videoTrigger.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width;
-      const y = (e.clientY - r.top) / r.height;
-      videoTrigger.style.setProperty('--ry', `${((x - 0.5) * 6).toFixed(2)}deg`);
-      videoTrigger.style.setProperty('--rx', `${((0.5 - y) * 5).toFixed(2)}deg`);
-      videoTrigger.style.setProperty('--gx', `${(x * 100).toFixed(1)}%`);
-      videoTrigger.style.setProperty('--gy', `${(y * 100).toFixed(1)}%`);
-    });
-    videoTrigger.addEventListener('pointerleave', () => {
-      videoTrigger.style.removeProperty('--rx');
-      videoTrigger.style.removeProperty('--ry');
-    });
-  }
+  $$('.video__btn').forEach(vb => {
+    if (mqFine.matches && !reduce) {
+      vb.addEventListener('pointermove', e => {
+        const r = vb.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        vb.style.setProperty('--ry', `${((x - 0.5) * 6).toFixed(2)}deg`);
+        vb.style.setProperty('--rx', `${((0.5 - y) * 5).toFixed(2)}deg`);
+        vb.style.setProperty('--gx', `${(x * 100).toFixed(1)}%`);
+        vb.style.setProperty('--gy', `${(y * 100).toFixed(1)}%`);
+      });
+      vb.addEventListener('pointerleave', () => { vb.style.removeProperty('--rx'); vb.style.removeProperty('--ry'); });
+    }
+  });
 
-  if (videoTrigger && videoDialog && videoStage) {
-    videoTrigger.addEventListener('click', () => {
+  if (videoDialog && videoStage) {
+    d.addEventListener('click', e => {
+      if (!(e.target instanceof Element)) return;
+      const trig = e.target.closest('[data-yt]');
+      if (!trig) return;
+      const id = trig.dataset.yt || 'UJIawkm2024';
       const iframe = d.createElement('iframe');
-      iframe.src = 'https://www.youtube-nocookie.com/embed/UJIawkm2024?autoplay=1&rel=0&playsinline=1';
+      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
       iframe.title = 'Video de Red Ambiental';
       iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       iframe.allowFullscreen = true;
@@ -649,21 +676,32 @@
       videoStage.replaceChildren(iframe);
       videoDialog.showModal();
     });
-
-    const closeVideo = () => {
-      if (videoDialog.open) videoDialog.close();
-    };
+    const closeVideo = () => { if (videoDialog.open) videoDialog.close(); };
     if (videoClose) videoClose.addEventListener('click', closeVideo);
-    videoDialog.addEventListener('click', e => {
-      if (e.target === videoDialog || e.target === videoStage) closeVideo();
-    });
-    videoDialog.addEventListener('close', () => {
-      videoStage.replaceChildren();
-    });
+    videoDialog.addEventListener('click', e => { if (e.target === videoDialog || e.target === videoStage) closeVideo(); });
+    videoDialog.addEventListener('close', () => { videoStage.replaceChildren(); });
   }
 
   /* ---------------------------------------------------------
-     Aviso de cookies (persistente + reapertura desde el footer)
+     Formularios de contacto y solicitud de información
+     --------------------------------------------------------- */
+  $$('.ra-form').forEach(form => {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      let msg = $('.ra-form__msg', form);
+      if (!msg) {
+        msg = d.createElement('p');
+        msg.className = 'ra-form__msg';
+        msg.setAttribute('role', 'status');
+        form.append(msg);
+      }
+      msg.textContent = 'Solicitud registrada en esta propuesta demostrativa. Un asesor de Red Ambiental se pondrá en contacto contigo.';
+      form.reset();
+    });
+  });
+
+  /* ---------------------------------------------------------
+     Aviso de cookies (persistente + reapertura desde footer)
      --------------------------------------------------------- */
   const cookieBar = $('#cookieBar');
   const cookieOpen = $('#cookieOpen');
@@ -672,13 +710,8 @@
 
   if (cookieBar) {
     const decision = store.get('ra-cookies');
-    if (!decision) {
-      setTimeout(() => { cookieBar.hidden = false; }, 1400);
-    }
-    const save = val => {
-      store.set('ra-cookies', val);
-      cookieBar.hidden = true;
-    };
+    if (!decision) setTimeout(() => { cookieBar.hidden = false; }, 1200);
+    const save = val => { store.set('ra-cookies', val); cookieBar.hidden = true; };
     if (cookieAccept) cookieAccept.addEventListener('click', () => save('accepted'));
     if (cookieReject) cookieReject.addEventListener('click', () => save('rejected'));
     if (cookieOpen) cookieOpen.addEventListener('click', () => { cookieBar.hidden = false; });

@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Recolección domiciliaria y limpieza urbana | Red Ambiental</title>
+  <meta name="description" content="Servicios de recolección de residuos y limpieza urbana para municipios. Conoce cómo Red Ambiental mantiene la operación de las ciudades todos los días.">
+  <meta name="theme-color" content="#003da5">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      try {
+        var t = localStorage.getItem('ra-theme');
+        if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+      } catch (e) {}
+      d.classList.add('js');
+      if ('IntersectionObserver' in window) d.classList.add('io');
+      setTimeout(function () { if (!window.RA_READY) { d.classList.remove('io'); d.classList.add('is-ready'); } }, 3000);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.4-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5Z" fill="currentColor"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cookie" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5Z"/><circle cx="8.5" cy="9.5" r="1" fill="currentColor"/><circle cx="10.5" cy="15.5" r="1" fill="currentColor"/><circle cx="15.5" cy="14" r="1" fill="currentColor"/></g></symbol>
+</svg>
+
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="nav" id="top">
+  <div class="nav__bar">
+    <a class="brand" href="../../index.html" aria-label="Red Ambiental, ir a Inicio">
+      <img class="brand__logo logo-light" src="../../assets/svg/logo.svg" alt="Red Ambiental" width="84" height="42">
+      <img class="brand__logo logo-dark" src="../../assets/svg/logo-dark.svg" alt="Red Ambiental" width="84" height="42">
+    </a>
+
+    <nav class="nav__links" aria-label="Navegación principal">
+      <span class="nav__pill" aria-hidden="true"></span>
+      <a href="../../index.html" class="nav__item" data-nav-link>Inicio</a>
+
+      <div class="nav__dd" data-dd>
+        <button class="nav__item nav__trigger" type="button" aria-expanded="false" aria-haspopup="true" data-nav-link>
+          <span>Quiénes somos</span>
+          <svg class="nav__chev" aria-hidden="true"><use href="#i-chev-d"/></svg>
+        </button>
+        <div class="dd__menu" role="menu">
+          <a class="dd__link" href="../../quienes-somos/" role="menuitem">
+            <span class="dd__text"><strong>Quiénes somos</strong><small>Conoce nuestra historia</small></span>
+            <svg class="dd__ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="dd__link" href="../../trabaja-con-nosotros/" role="menuitem">
+            <span class="dd__text"><strong>Trabaja con nosotros</strong><small>Bolsa de trabajo</small></span>
+            <svg class="dd__ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav__dd" data-dd>
+        <button class="nav__item nav__trigger is-active" type="button" aria-expanded="false" aria-haspopup="true" data-nav-link>
+          <span>Servicios</span>
+          <svg class="nav__chev" aria-hidden="true"><use href="#i-chev-d"/></svg>
+        </button>
+        <div class="dd__menu dd__menu--wide" role="menu">
+          <a class="dd__link" href="../../servicios/domiciliaria/" role="menuitem">
+            <span class="dd__dot dd__dot--green" aria-hidden="true"></span>
+            <span class="dd__text"><strong>Domiciliaria</strong><small>Recolección residencial y urbana</small></span>
+            <svg class="dd__ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="dd__link" href="../../servicios/cipres/" role="menuitem">
+            <span class="dd__dot dd__dot--yellow" aria-hidden="true"></span>
+            <span class="dd__text"><strong>CIPRES</strong><small>Centro Integral de Procesamiento</small></span>
+            <svg class="dd__ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="dd__link" href="../../servicios/residuos-peligrosos/" role="menuitem">
+            <span class="dd__dot dd__dot--red" aria-hidden="true"></span>
+            <span class="dd__text"><strong>Residuos peligrosos</strong><small>Manejo seguro y RPBI</small></span>
+            <svg class="dd__ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="dd__link" href="../../servicios/industrial-comercial/" role="menuitem">
+            <span class="dd__dot dd__dot--blue" aria-hidden="true"></span>
+            <span class="dd__text"><strong>Industrial y comercial</strong><small>Soluciones para empresas</small></span>
+            <svg class="dd__ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <a href="../../social-y-ambiental/" class="nav__item" data-nav-link>Social y ambiental</a>
+      <a href="../../noticias/" class="nav__item" data-nav-link>Noticias</a>
+    </nav>
+
+    <div class="nav__tools">
+      <button class="theme" type="button" role="switch" aria-checked="false" aria-label="Cambiar modo de color">
+        <span class="theme__knob"></span>
+        <svg class="theme__ico theme__ico--sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="theme__ico theme__ico--moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+
+      <a class="btn btn--blue btn--sm nav__cta" href="../../contacto/" data-magnetic data-cursor="IR">
+        <span>Contáctanos</span>
+        <svg class="btn__ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+
+      <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú de navegación">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" aria-hidden="true"></div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav class="menu__nav" aria-label="Menú móvil">
+    <a class="menu__main-link" href="../../index.html"><small>01</small><span>Inicio</span></a>
+    <div class="menu__group">
+      <p class="menu__group-label"><small>02</small><span>Quiénes somos</span></p>
+      <div class="menu__sublinks">
+        <a href="../../quienes-somos/"><strong>Quiénes somos</strong><span>Conoce nuestra historia</span></a>
+        <a href="../../trabaja-con-nosotros/"><strong>Trabaja con nosotros</strong><span>Bolsa de trabajo</span></a>
+      </div>
+    </div>
+    <div class="menu__group">
+      <p class="menu__group-label"><small>03</small><span>Servicios</span></p>
+      <div class="menu__sublinks">
+        <a href="../../servicios/domiciliaria/"><strong>Domiciliaria</strong><span>Recolección residencial y urbana</span></a>
+        <a href="../../servicios/cipres/"><strong>CIPRES</strong><span>Centro Integral de Procesamiento</span></a>
+        <a href="../../servicios/residuos-peligrosos/"><strong>Residuos peligrosos</strong><span>Manejo seguro y RPBI</span></a>
+        <a href="../../servicios/industrial-comercial/"><strong>Industrial y comercial</strong><span>Soluciones para empresas</span></a>
+      </div>
+    </div>
+    <a class="menu__main-link" href="../../social-y-ambiental/"><small>04</small><span>Social y ambiental</span></a>
+    <a class="menu__main-link" href="../../noticias/"><small>05</small><span>Noticias</span></a>
+  </nav>
+  <div class="menu__foot">
+    <a class="btn btn--light" href="../../contacto/">
+      <span>Contáctanos</span>
+      <svg class="btn__ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+    </a>
+  </div>
+</div>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__card" data-reveal>
+        <div class="page-hero__grid">
+          <div>
+            <p class="page-hero__kicker">División Domiciliaria · Red Ambiental</p>
+            <h1 class="page-hero__title">Tu ciudad sin basura en las calles. Todos los días, sin excepción.</h1>
+            <p class="page-hero__lead">Hacemos que las ciudades despierten limpias</p><p class="page-hero__lead">Nos encargamos de toda la operación de recolección y limpieza urbana para que tu municipio se enfoque en lo que más importa: el bienestar de sus habitantes. 365 días al año, sin pretextos.</p>
+            <div class="page-hero__actions"><a class="btn btn--light" href="#formulario-contacto" data-magnetic data-cursor="IR"><span>Solicita información</span><svg class="btn__ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          </div>
+          <div class="page-hero__media"><img src="../../assets/inicio/soluciones_1.webp" alt="Tu ciudad sin basura en las calles. Todos los días, sin excepción." fetchpriority="high"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" data-reveal>
+    <div class="quote-band">
+      <p class="sec-h__k" style="color:#84bd00">Red Ambiental</p>
+      <h2 class="sec-h__t" style="color:#ffffff">Una ciudad limpia es un compromiso que se cumple todos los días.</h2>
+      <p>Trabajamos junto a los municipios para mantener ciudades limpias, seguras y en movimiento, mejorando la calidad de vida de las comunidades.</p>
+    </div>
+  </section>
+
+  <section class="panel" data-reveal>
+    <div class="sec-h">
+      <h2 class="sec-h__t">Todo lo que una ciudad necesita para estar limpia</h2>
+      <p class="sec-h__p">Conoce nuestras soluciones de recolección, limpieza urbana y gestión de residuos.</p>
+      
+    </div>
+    
+    <div class="grid-3" style="margin-top:24px">
+        <article class="icard" data-reveal style="--d:0.05s">
+          <span class="icard__num">01</span>
+          <img class="icard__ico" src="../../assets/domiciliaria/icono-boteBasura.svg" alt="" loading="lazy">
+          <h3 class="icard__title">Recolección casa por casa</h3><p class="icard__text">Pasamos a tiempo, siempre. Rutas optimizadas y personal comprometido para que ninguna colonia se quede sin servicio.</p><p class="icard__text">Ver vídeo</p>
+          
+        </article>
+        <article class="icard" data-reveal style="--d:0.10s">
+          <span class="icard__num">02</span>
+          <img class="icard__ico" src="../../assets/domiciliaria/icono-escoba.svg" alt="" loading="lazy">
+          <h3 class="icard__title">Barrido manual y mecánico</h3><p class="icard__text">Brigadas capacitadas y equipos modernos que mantienen calles, avenidas y espacios públicos limpios todos los días.</p><p class="icard__text">Ver vídeo</p>
+          
+        </article>
+        <article class="icard" data-reveal style="--d:0.15s">
+          <span class="icard__num">03</span>
+          <img class="icard__ico" src="../../assets/domiciliaria/icono-contenedorPequeño.svg" alt="" loading="lazy">
+          <h3 class="icard__title">Papeleras urbanas</h3><p class="icard__text">Instalamos y mantenemos papeleras de poste y soterradas para conservar los espacios públicos limpios, ordenados y funcionales.</p><p class="icard__text">Ver vídeo</p>
+          
+        </article>
+        <article class="icard" data-reveal style="--d:0.20s">
+          <span class="icard__num">04</span>
+          <img class="icard__ico" src="../../assets/domiciliaria/icono-camioncito.svg" alt="" loading="lazy">
+          <h3 class="icard__title">Ruta ambiental</h3><p class="icard__text">Recolección diferenciada de residuos valorizables para impulsar el reciclaje y fortalecer la economía circular del municipio.</p><p class="icard__text">Ver vídeo</p>
+          
+        </article>
+        <article class="icard" data-reveal style="--d:0.25s">
+          <span class="icard__num">05</span>
+          <img class="icard__ico" src="../../assets/domiciliaria/icono-contenedorGrande.svg" alt="" loading="lazy">
+          <h3 class="icard__title">Recolección de cacharros</h3><p class="icard__text">Unidades especializadas para recolectar muebles, electrodomésticos y residuos voluminosos que requieren un manejo diferenciado.</p><p class="icard__text">Ver vídeo</p>
+          
+        </article>
+        <article class="icard" data-reveal style="--d:0.25s">
+          <span class="icard__num">06</span>
+          <img class="icard__ico" src="../../assets/domiciliaria/icono-Planta.svg" alt="" loading="lazy">
+          <h3 class="icard__title">Big Belly</h3><p class="icard__text">Contenedores inteligentes con energía solar que compactan los residuos hasta cinco veces y optimizan la recolección mediante monitoreo en tiempo real.</p><p class="icard__text">Ver vídeo</p>
+          
+        </article></div>
+    
+    
+    
+  </section>
+
+  <section class="panel" data-reveal>
+    <div class="sec-h">
+      <h2 class="sec-h__t">Impacto en operación municipal</h2>
+      
+      
+    </div>
+    <div class="grid-4" style="margin-top:22px"><div class="icard"><strong class="icard__stat" data-count="0" data-prefix="+" data-suffix=".0 M">+0.0 M</strong><span class="icard__text">de toneladas recolectadas al año</span></div><div class="icard"><strong class="icard__stat" data-count="0" data-prefix="+" data-suffix="">+0</strong><span class="icard__text">municipios operando en México</span></div><div class="icard"><strong class="icard__stat" data-count="0" data-prefix="+" data-suffix="">+0</strong><span class="icard__text">colaboradores en operación</span></div><div class="icard"><strong class="icard__stat" data-count="0" data-prefix="+" data-suffix="">+0</strong><span class="icard__text">unidades recolectoras</span></div><div class="icard"><strong class="icard__stat" data-count="0" data-prefix="+" data-suffix=".0 M">+0.0 M</strong><span class="icard__text">de viviendas atendidas</span></div></div>
+    
+    
+    
+    
+  </section>
+
+  <section class="panel" data-reveal>
+    <div class="quote-band">
+      <p class="sec-h__k" style="color:#84bd00">Red Ambiental</p>
+      <h2 class="sec-h__t" style="color:#ffffff">No es lo que nosotros decimos, es lo que dice la gente.</h2>
+      <p>La ciudadanía nos califica. Y lo hacemos bien.</p><p>Somos consistentemente el servicio municipal mejor evaluado por los propios ciudadanos, con resultados respaldados por el INEGI.</p>
+    </div>
+  </section>
+
+  <section class="panel" data-reveal>
+    <div class="split-media">
+      <div style="display:grid;gap:14px">
+        <h2 class="sec-h__t">Unidades que funcionan. Rutas que se cumplen. Operación que no para.</h2>
+        <p class="sec-h__p">Monitoreamos cada ruta, cada unidad y cada turno para anticiparnos a cualquier falla antes de que afecte tu servicio. Mantenimiento preventivo, supervisión en tiempo real y planes de contingencia para que la operación nunca se detenga. Porque en gestión de residuos, fallar un día tiene costo real.</p>
+        
+        
+        
+      </div>
+      <div class="split-media__img">
+        <img src="../../assets/domiciliaria/TorreControl.webp" alt="Centro de monitoreo de operaciones de Red Ambiental" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="panel app" id="app" aria-labelledby="app-titulo" data-reveal>
+    <div class="app__grid">
+      <div class="app__info">
+        <div class="app__brand">
+          <img src="../../assets/inicio/logoapp.webp" alt="" aria-hidden="true" width="56" height="56" loading="lazy">
+          <span class="app__brand-name">Red<br>Ambiental</span>
+        </div>
+        <h2 class="app__title" id="app-titulo">
+          <span class="app-copy--amplia">Consulta tu servicio de recolección desde tu celular</span>
+          <span class="app-copy--movil">Tu servicio de recolección, siempre a la mano</span>
+        </h2>
+        <p class="app__desc">
+          <span class="app-copy--amplia">Descarga la app de Red Ambiental y conoce los horarios de recolección en tu zona, ubica el camión en tiempo real y resuelve tus dudas de forma rápida.</span>
+          <span class="app-copy--movil">Con la app de Red Ambiental puedes consultar los días y horarios de recolección en tu zona, ubicar el camión en tiempo real y mantenerte informado sobre el servicio.</span>
+        </p>
+        <div class="app__stores" role="group" aria-label="Descargar la aplicación Red Ambiental">
+          <a class="app__store" href="https://apps.apple.com/us/app/red-ambiental/id6764440690" target="_blank" rel="noopener noreferrer" data-magnetic="0.16">
+            <img src="../../assets/inicio/app-store-badge.svg" alt="Descargar Red Ambiental en App Store" loading="lazy">
+          </a>
+          <a class="app__store" href="https://play.google.com/store/apps/details?id=com.redambiental.raamultiprod" target="_blank" rel="noopener noreferrer" data-magnetic="0.16">
+            <img src="../../assets/inicio/google-play-badge.png" alt="Descargar Red Ambiental en Google Play" loading="lazy">
+          </a>
+        </div>
+      </div>
+      <div class="app__visual" aria-hidden="true">
+        <div class="app__glow"></div>
+        <picture>
+          <source media="(max-width: 640px)" srcset="../../assets/compartidos/app-moviles-chico.webp">
+          <img class="app__phones" src="../../assets/compartidos/app-moviles-completos.webp" alt="" loading="lazy">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" data-reveal>
+    <div class="sec-h">
+      <p class="sec-h__k">Preguntas frecuentes</p>
+      <h2 class="sec-h__t">Preguntas frecuentes</h2>
+      
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open><summary>¿Qué incluye el servicio de recolección domiciliaria?</summary><div class="faq-item__body"><p>Todo. Diseño de rutas, recolección casa por casa, supervisión diaria, mantenimiento de unidades y disposición final correcta de los residuos. Nos adaptamos a la geografía, horarios y necesidades específicas de cada municipio para garantizar cobertura real y continuidad sin interrupciones.</p></div></details><details class="faq-item"><summary>¿Cómo garantizan que el servicio no falle?</summary><div class="faq-item__body"><p>Con disciplina operativa y tecnología. Contamos con supervisión constante, mantenimiento preventivo de toda la flota y planes de respaldo para cualquier contingencia. Llevamos años operando municipios sin que &quot;el camión no pasó&quot; sea una excusa válida.</p></div></details><details class="faq-item"><summary>¿Cómo sé lo que está pasando en la operación?</summary><div class="faq-item__body"><p>Tienes visibilidad total. Nuestros sistemas de seguimiento permiten monitorear rutas, cumplimiento y desempeño operativo en tiempo real, para que el municipio siempre tenga la información que necesita, cuando la necesita.</p></div></details>
+    </div>
+  </section>
+
+  <section class="panel" id="formulario-contacto" data-reveal>
+    <div class="form-grid">
+      <div>
+        <p class="sec-h__k">Contacto directo</p>
+        <h2 class="sec-h__t">Solicita información</h2>
+        <div style="display:grid;gap:10px;margin-top:14px">
+          <p class="sec-h__p">Solicita una solución especializada</p><p style="font-size:13.5px;color:var(--ink-3)">Estado</p><p style="font-size:13.5px;color:var(--ink-3)">Selecciona un estado</p><p style="font-size:13.5px;color:var(--ink-3)">Ciudad o municipio</p><p style="font-size:13.5px;color:var(--ink-3)">Selecciona una ciudad o municipio</p>
+        </div>
+        <div class="split-media__img" style="margin-top:18px"><img src="../../assets/domiciliaria/formulario-chofer-v2.webp" alt="" loading="lazy"></div>
+      </div>
+      <form class="ra-form" novalidate>
+        <div class="ra-field"><label>Nombre completo</label><input type="text" placeholder="Escribe tu nombre completo" required></div><div class="ra-field"><label>Entidad / Municipio / Desarrollo</label><input type="text" placeholder="Ingresa la entidad, municipio o desarrollo" required></div><div class="ra-field"><label>Correo electrónico</label><input type="email" placeholder="nombre@empresa.com" required></div><div class="ra-field"><label>Teléfono de contacto</label><input type="tel" placeholder="81 1234 5678" required></div>
+        <button type="submit" class="btn btn--blue" data-magnetic data-cursor="IR">
+          <span>Siguiente</span>
+          <svg class="btn__ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <section class="panel closing" data-reveal>
+    <div class="closing__inner">
+      <p class="closing__title">Tu ciudad. Tu operación. Tu cumplimiento.<br><em>Nosotros nos encargamos.</em></p>
+      <div class="closing__actions">
+        <a class="btn btn--light" href="../../contacto/" data-magnetic data-cursor="IR">
+          <span>Solicita información</span>
+          <svg class="btn__ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__brand-col">
+      <a href="../../index.html" aria-label="Red Ambiental, ir a Inicio">
+        <img class="footer__logo logo-light" src="../../assets/svg/logo.svg" alt="Red Ambiental" width="128" height="64">
+        <img class="footer__logo logo-dark" src="../../assets/svg/logo-dark.svg" alt="Red Ambiental" width="128" height="64">
+      </a>
+      <p class="footer__follow">Síguenos en:</p>
+      <div class="footer__socials" aria-label="Redes sociales">
+        <a href="https://www.facebook.com/redambientalmx" target="_blank" rel="noopener noreferrer" aria-label="Facebook" data-magnetic="0.22"><img src="../../assets/svg/fb.svg" alt="" aria-hidden="true"></a>
+        <a href="https://www.instagram.com/redambiental/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-magnetic="0.22"><img src="../../assets/svg/ig.svg" alt="" aria-hidden="true"></a>
+        <a href="https://x.com/RedAmbiental_Mx" target="_blank" rel="noopener noreferrer" aria-label="X" data-magnetic="0.22"><img src="../../assets/svg/x.svg" alt="" aria-hidden="true"></a>
+        <a href="https://www.linkedin.com/company/red-ambiental/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-magnetic="0.22"><img src="../../assets/svg/in.svg" alt="" aria-hidden="true"></a>
+        <a href="https://www.youtube.com/@RedAmbientaloficial" target="_blank" rel="noopener noreferrer" aria-label="YouTube" data-magnetic="0.22"><img src="../../assets/svg/yt.svg" alt="" aria-hidden="true"></a>
+        <a href="https://www.tiktok.com/@redambiental" target="_blank" rel="noopener noreferrer" aria-label="TikTok" data-magnetic="0.22"><img src="../../assets/svg/tt.svg" alt="" aria-hidden="true"></a>
+      </div>
+    </div>
+
+    <nav class="footer__nav" aria-label="Navegación del pie de página">
+      <a href="../../index.html">Inicio</a>
+      <a href="../../quienes-somos/">Quiénes somos</a>
+      <a href="../../trabaja-con-nosotros/">Trabaja con nosotros</a>
+      <a href="../../servicios/domiciliaria/">Domiciliaria</a>
+      <a href="../../servicios/cipres/">CIPRES</a>
+      <a href="../../servicios/residuos-peligrosos/">Residuos peligrosos</a>
+      <a href="../../servicios/industrial-comercial/">Industrial y Comercial</a>
+      <a href="../../social-y-ambiental/">Social y ambiental</a>
+      <a href="../../noticias/">Noticias</a>
+      <a href="../../contacto/">Contáctanos</a>
+    </nav>
+
+    <div class="footer__legal">
+      <p class="footer__legal-title">Aviso legal</p>
+      <a href="../../aviso-de-privacidad/">Aviso de Privacidad</a>
+      <a href="../../terminos-y-condiciones/">Términos y Condiciones</a>
+      <a href="../../politicas/">Políticas</a>
+      <button type="button" class="footer__cookie-btn" id="cookieOpen">Configurar cookies</button>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <p>© 2026 Red Ambiental. Todos los derechos reservados.</p>
+    <a class="footer__top-btn" href="#top" aria-label="Volver arriba">
+      <span>Inicio</span>
+      <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+    </a>
+  </div>
+</footer>
+
+<dialog class="lb" id="videoDialog" aria-label="Video de Red Ambiental">
+  <button type="button" class="lb__close" id="videoClose" aria-label="Cerrar video">
+    <svg aria-hidden="true"><use href="#i-close"/></svg>
+  </button>
+  <div class="lb__stage" id="videoStage"></div>
+</dialog>
+
+<aside class="cookie" id="cookieBar" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
+  <div class="cookie__ico" aria-hidden="true"><svg><use href="#i-cookie"/></svg></div>
+  <div class="cookie__msg">
+    <span>Usamos Google Analytics y cookies analíticas para medir las visitas desde tu entrada al sitio, salvo que las rechaces. Puedes cambiar tu elección en «Configurar cookies» al pie de página.</span>
+    <a class="cookie__link" href="../../terminos-y-condiciones/">Consulta nuestra Política de Cookies.</a>
+  </div>
+  <div class="cookie__actions">
+    <button type="button" class="btn btn--outline btn--sm" id="cookieReject">Rechazar</button>
+    <button type="button" class="btn btn--blue btn--sm" id="cookieAccept">Aceptar</button>
+  </div>
+</aside>
+
+<script src="../../js/main.js"></script>
+</body>
+</html>

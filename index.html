@@ -7,21 +7,15 @@
   <title>Gestión integral de residuos | Red Ambiental</title>
   <meta name="description" content="Soluciones de recolección, tratamiento y disposición de residuos para ciudades, industrias y comercios en México. Conoce los servicios de Red Ambiental.">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b0d11" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#003da5">
   <meta name="color-scheme" content="light dark">
 
   <meta property="og:title" content="Gestión integral de residuos | Red Ambiental">
   <meta property="og:description" content="Soluciones de recolección, tratamiento y disposición de residuos para ciudades, industrias y comercios en México. Conoce los servicios de Red Ambiental.">
-  <meta property="og:url" content="https://redambiental.com/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://redambiental.com/images/inicio/hero_1.webp?v=20260806">
   <meta property="og:site_name" content="Red Ambiental">
   <meta property="og:locale" content="es_MX">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Gestión integral de residuos | Red Ambiental">
-  <meta name="twitter:description" content="Soluciones de recolección, tratamiento y disposición de residuos para ciudades, industrias y comercios en México. Conoce los servicios de Red Ambiental.">
-  <meta name="twitter:image" content="https://redambiental.com/images/inicio/hero_1.webp?v=20260806">
 
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
@@ -31,10 +25,8 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="preload" as="image" href="assets/inicio/hero_1.webp" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/svg/logo.svg">
 
   <script>
-    /* Antes de pintar: tema guardado e intro solo la primera vez por sesión */
     (function () {
       var d = document.documentElement;
       try {
@@ -52,16 +44,15 @@
         if (window.RA_READY) return;
         d.classList.remove('io', 'is-intro');
         d.classList.add('is-ready');
-      }, 3500);
+      }, 3200);
     })();
   </script>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-<!-- Iconos SVG propios -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -70,14 +61,12 @@
   <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></g></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   <symbol id="i-cookie" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5Z"/><circle cx="8.5" cy="9.5" r="1" fill="currentColor"/><circle cx="10.5" cy="15.5" r="1" fill="currentColor"/><circle cx="15.5" cy="14" r="1" fill="currentColor"/></g></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></g></symbol>
 </svg>
 
-<!-- Intro sutil de marca (una vez por sesión) -->
+<!-- Intro institucional (1x por sesión) -->
 <div class="intro" aria-hidden="true">
   <div class="intro__mark">
-    <img class="logo-light" src="assets/svg/logo.svg" alt="" width="180" height="90">
-    <img class="logo-dark" src="assets/svg/logo-dark.svg" alt="" width="180" height="90">
+    <img src="assets/svg/logo-dark.svg" alt="" width="180" height="90">
     <span class="intro__ring"></span>
   </div>
   <div class="intro__bar"><span></span></div>
@@ -85,17 +74,17 @@
 
 <a class="skip" href="#main">Saltar al contenido</a>
 
-<!-- ============ NAVEGACIÓN FLOTANTE ============ -->
+<!-- ============ NAVEGACIÓN FLOTANTE INSTITUCIONAL ============ -->
 <header class="nav" id="top">
   <div class="nav__bar">
-    <a class="brand" href="#inicio" aria-label="Red Ambiental, ir a Inicio">
+    <a class="brand" href="index.html" aria-label="Red Ambiental, ir a Inicio">
       <img class="brand__logo logo-light" src="assets/svg/logo.svg" alt="Red Ambiental" width="84" height="42">
       <img class="brand__logo logo-dark" src="assets/svg/logo-dark.svg" alt="Red Ambiental" width="84" height="42">
     </a>
 
     <nav class="nav__links" aria-label="Navegación principal">
       <span class="nav__pill" aria-hidden="true"></span>
-      <a href="#inicio" class="nav__item is-active" data-nav-link>Inicio</a>
+      <a href="index.html" class="nav__item is-active" data-nav-link>Inicio</a>
 
       <div class="nav__dd" data-dd>
         <button class="nav__item nav__trigger" type="button" aria-expanded="false" aria-haspopup="true" data-nav-link>
@@ -103,18 +92,12 @@
           <svg class="nav__chev" aria-hidden="true"><use href="#i-chev-d"/></svg>
         </button>
         <div class="dd__menu" role="menu">
-          <a class="dd__link" href="https://redambiental.com/quienes-somos" target="_blank" rel="noopener noreferrer" role="menuitem">
-            <span class="dd__text">
-              <strong>Quiénes somos</strong>
-              <small>Conoce nuestra historia</small>
-            </span>
+          <a class="dd__link" href="quienes-somos/" role="menuitem">
+            <span class="dd__text"><strong>Quiénes somos</strong><small>Conoce nuestra historia</small></span>
             <svg class="dd__ico" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
-          <a class="dd__link" href="https://redambiental.com/trabaja-con-nosotros" target="_blank" rel="noopener noreferrer" role="menuitem">
-            <span class="dd__text">
-              <strong>Trabaja con nosotros</strong>
-              <small>Bolsa de trabajo</small>
-            </span>
+          <a class="dd__link" href="trabaja-con-nosotros/" role="menuitem">
+            <span class="dd__text"><strong>Trabaja con nosotros</strong><small>Bolsa de trabajo</small></span>
             <svg class="dd__ico" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
         </div>
@@ -126,43 +109,31 @@
           <svg class="nav__chev" aria-hidden="true"><use href="#i-chev-d"/></svg>
         </button>
         <div class="dd__menu dd__menu--wide" role="menu">
-          <a class="dd__link" href="https://redambiental.com/servicios/domiciliaria" target="_blank" rel="noopener noreferrer" role="menuitem">
+          <a class="dd__link" href="servicios/domiciliaria/" role="menuitem">
             <span class="dd__dot dd__dot--green" aria-hidden="true"></span>
-            <span class="dd__text">
-              <strong>Domiciliaria</strong>
-              <small>Recolección residencial y urbana</small>
-            </span>
+            <span class="dd__text"><strong>Domiciliaria</strong><small>Recolección residencial y urbana</small></span>
             <svg class="dd__ico" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
-          <a class="dd__link" href="https://redambiental.com/servicios/cipres" target="_blank" rel="noopener noreferrer" role="menuitem">
+          <a class="dd__link" href="servicios/cipres/" role="menuitem">
             <span class="dd__dot dd__dot--yellow" aria-hidden="true"></span>
-            <span class="dd__text">
-              <strong>CIPRES</strong>
-              <small>Centro Integral de Procesamiento</small>
-            </span>
+            <span class="dd__text"><strong>CIPRES</strong><small>Centro Integral de Procesamiento</small></span>
             <svg class="dd__ico" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
-          <a class="dd__link" href="https://redambiental.com/servicios/residuos-peligrosos" target="_blank" rel="noopener noreferrer" role="menuitem">
+          <a class="dd__link" href="servicios/residuos-peligrosos/" role="menuitem">
             <span class="dd__dot dd__dot--red" aria-hidden="true"></span>
-            <span class="dd__text">
-              <strong>Residuos peligrosos</strong>
-              <small>Manejo seguro y RPBI</small>
-            </span>
+            <span class="dd__text"><strong>Residuos peligrosos</strong><small>Manejo seguro y RPBI</small></span>
             <svg class="dd__ico" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
-          <a class="dd__link" href="https://redambiental.com/servicios/industrial-comercial" target="_blank" rel="noopener noreferrer" role="menuitem">
+          <a class="dd__link" href="servicios/industrial-comercial/" role="menuitem">
             <span class="dd__dot dd__dot--blue" aria-hidden="true"></span>
-            <span class="dd__text">
-              <strong>Industrial y comercial</strong>
-              <small>Soluciones para empresas</small>
-            </span>
+            <span class="dd__text"><strong>Industrial y comercial</strong><small>Soluciones para empresas</small></span>
             <svg class="dd__ico" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
         </div>
       </div>
 
-      <a href="https://redambiental.com/social-y-ambiental" target="_blank" rel="noopener noreferrer" class="nav__item" data-nav-link>Social y ambiental</a>
-      <a href="https://redambiental.com/noticias" target="_blank" rel="noopener noreferrer" class="nav__item" data-nav-link>Noticias</a>
+      <a href="social-y-ambiental/" class="nav__item" data-nav-link>Social y ambiental</a>
+      <a href="noticias/" class="nav__item" data-nav-link>Noticias</a>
     </nav>
 
     <div class="nav__tools">
@@ -172,7 +143,7 @@
         <svg class="theme__ico theme__ico--moon" aria-hidden="true"><use href="#i-moon"/></svg>
       </button>
 
-      <a class="btn btn--blue btn--sm nav__cta" href="https://redambiental.com/contacto" target="_blank" rel="noopener noreferrer" data-magnetic>
+      <a class="btn btn--blue btn--sm nav__cta" href="contacto/" data-magnetic data-cursor="IR">
         <span>Contáctanos</span>
         <svg class="btn__ico" aria-hidden="true"><use href="#i-arrow"/></svg>
       </a>
@@ -185,47 +156,35 @@
   <div class="nav__progress" aria-hidden="true"></div>
 </header>
 
-<!-- ============ MENÚ MÓVIL ============ -->
+<!-- ============ MENÚ MÓVIL (CORTINA AZUL INSTITUCIONAL) ============ -->
 <div class="menu" id="menu" hidden>
   <nav class="menu__nav" aria-label="Menú móvil">
-    <a class="menu__main-link" href="#inicio"><small>01</small><span>Inicio</span></a>
+    <a class="menu__main-link" href="index.html"><small>01</small><span>Inicio</span></a>
 
     <div class="menu__group">
       <p class="menu__group-label"><small>02</small><span>Quiénes somos</span></p>
       <div class="menu__sublinks">
-        <a href="https://redambiental.com/quienes-somos" target="_blank" rel="noopener noreferrer">
-          <strong>Quiénes somos</strong><span>Conoce nuestra historia</span>
-        </a>
-        <a href="https://redambiental.com/trabaja-con-nosotros" target="_blank" rel="noopener noreferrer">
-          <strong>Trabaja con nosotros</strong><span>Bolsa de trabajo</span>
-        </a>
+        <a href="quienes-somos/"><strong>Quiénes somos</strong><span>Conoce nuestra historia</span></a>
+        <a href="trabaja-con-nosotros/"><strong>Trabaja con nosotros</strong><span>Bolsa de trabajo</span></a>
       </div>
     </div>
 
     <div class="menu__group">
       <p class="menu__group-label"><small>03</small><span>Servicios</span></p>
       <div class="menu__sublinks">
-        <a href="https://redambiental.com/servicios/domiciliaria" target="_blank" rel="noopener noreferrer">
-          <strong>Domiciliaria</strong><span>Recolección residencial y urbana</span>
-        </a>
-        <a href="https://redambiental.com/servicios/cipres" target="_blank" rel="noopener noreferrer">
-          <strong>CIPRES</strong><span>Centro Integral de Procesamiento</span>
-        </a>
-        <a href="https://redambiental.com/servicios/residuos-peligrosos" target="_blank" rel="noopener noreferrer">
-          <strong>Residuos peligrosos</strong><span>Manejo seguro y RPBI</span>
-        </a>
-        <a href="https://redambiental.com/servicios/industrial-comercial" target="_blank" rel="noopener noreferrer">
-          <strong>Industrial y comercial</strong><span>Soluciones para empresas</span>
-        </a>
+        <a href="servicios/domiciliaria/"><strong>Domiciliaria</strong><span>Recolección residencial y urbana</span></a>
+        <a href="servicios/cipres/"><strong>CIPRES</strong><span>Centro Integral de Procesamiento</span></a>
+        <a href="servicios/residuos-peligrosos/"><strong>Residuos peligrosos</strong><span>Manejo seguro y RPBI</span></a>
+        <a href="servicios/industrial-comercial/"><strong>Industrial y comercial</strong><span>Soluciones para empresas</span></a>
       </div>
     </div>
 
-    <a class="menu__main-link" href="https://redambiental.com/social-y-ambiental" target="_blank" rel="noopener noreferrer"><small>04</small><span>Social y ambiental</span></a>
-    <a class="menu__main-link" href="https://redambiental.com/noticias" target="_blank" rel="noopener noreferrer"><small>05</small><span>Noticias</span></a>
+    <a class="menu__main-link" href="social-y-ambiental/"><small>04</small><span>Social y ambiental</span></a>
+    <a class="menu__main-link" href="noticias/"><small>05</small><span>Noticias</span></a>
   </nav>
 
   <div class="menu__foot">
-    <a class="btn btn--blue" href="https://redambiental.com/contacto" target="_blank" rel="noopener noreferrer">
+    <a class="btn btn--light" href="contacto/">
       <span>Contáctanos</span>
       <svg class="btn__ico" aria-hidden="true"><use href="#i-arrow"/></svg>
     </a>
@@ -234,364 +193,373 @@
 
 <main id="main">
 
-  <!-- ============ HERO ============ -->
+  <!-- ============ HERO CINEMATOGRÁFICO ASIMÉTRICO ============ -->
   <section class="hero" id="inicio" aria-labelledby="heroe-titulo">
     <canvas class="hero__dots" aria-hidden="true"></canvas>
 
-    <div class="container hero__wrap">
-      <!-- Galería arquitectónica interactiva de 4 pilares -->
-      <div class="hero__stage" data-hero-stage>
-        <div class="hpane is-active" tabindex="0" role="img" aria-label="Servicio de recolección domiciliaria" style="--i:0">
-          <img src="assets/inicio/hero_1.webp" alt="Servicio de recolección domiciliaria" fetchpriority="high">
-          <div class="hpane__meta">
-            <span class="hpane__num">01</span>
-            <span class="hpane__tag">Domiciliaria</span>
-          </div>
-        </div>
-        <div class="hpane" tabindex="0" role="img" aria-label="Flota de Red Ambiental" style="--i:1">
-          <picture>
-            <source media="(max-width: 760px)" srcset="assets/inicio/hero_2_responsive.webp">
-            <img src="assets/inicio/hero_2_v2.webp" alt="Flota de Red Ambiental" fetchpriority="high">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <h1 class="hero__title" id="heroe-titulo" data-reveal>
+          <picture class="logo-light">
+            <source media="(max-width: 640px)" srcset="assets/svg/smmb_v.svg">
+            <img class="hero__wordmark" src="assets/svg/smmb_h.svg" alt="Somos mucho más que los de la basura" width="943" height="83">
           </picture>
-          <div class="hpane__meta">
-            <span class="hpane__num">02</span>
-            <span class="hpane__tag">Flota especializada</span>
-          </div>
-        </div>
-        <div class="hpane" tabindex="0" role="img" aria-label="Centro Integral de Procesamiento" style="--i:2">
-          <picture>
-            <source media="(max-width: 760px)" srcset="assets/inicio/hero_3_responsive.webp">
-            <img src="assets/inicio/hero_3.webp" alt="Centro Integral de Procesamiento" fetchpriority="high">
+          <picture class="logo-dark">
+            <source media="(max-width: 640px)" srcset="assets/svg/smmb_v-dark.svg">
+            <img class="hero__wordmark" src="assets/svg/smmb_h-dark.svg" alt="Somos mucho más que los de la basura" width="943" height="83">
           </picture>
-          <div class="hpane__meta">
-            <span class="hpane__num">03</span>
-            <span class="hpane__tag">CIPRES</span>
-          </div>
+        </h1>
+
+        <p class="hero__lead" data-reveal style="--d:.12s">
+          Gestionamos residuos para que <strong>ciudades</strong> enteras amanezcan limpias, <strong>industrias</strong> no se detengan y <strong>empresas</strong> cumplan sus obligaciones ambientales. Todos los días, sin excusas.
+        </p>
+
+        <div class="hero__actions" data-reveal style="--d:.22s">
+          <a class="btn btn--blue" href="contacto/" data-magnetic data-cursor="IR">
+            <span>Solicita información</span>
+            <svg class="btn__ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="btn btn--outline" href="#servicios" data-magnetic data-cursor="VER">
+            <span>Servicios</span>
+            <svg class="btn__ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
         </div>
-        <div class="hpane" tabindex="0" role="img" aria-label="Servicio industrial y comercial" style="--i:3">
-          <img src="assets/inicio/hero_4.webp" alt="Servicio industrial y comercial" fetchpriority="high">
-          <div class="hpane__meta">
-            <span class="hpane__num">04</span>
-            <span class="hpane__tag">Industrial y comercial</span>
-          </div>
+
+        <div class="hero__quick" data-reveal style="--d:.30s">
+          <a class="qpill" href="servicios/domiciliaria/" style="--qt:#84bd00"><i></i>Domiciliaria</a>
+          <a class="qpill" href="servicios/cipres/" style="--qt:#f0ad00"><i></i>CIPRES</a>
+          <a class="qpill" href="servicios/residuos-peligrosos/" style="--qt:#d32f2f"><i></i>Residuos peligrosos y RPBI</a>
+          <a class="qpill" href="servicios/industrial-comercial/" style="--qt:#003da5"><i></i>Industrial y comercial</a>
         </div>
       </div>
 
-      <!-- Titular oficial + narrativa + CTA -->
-      <div class="hero__bottom">
-        <div class="hero__copy">
-          <h1 class="hero__title" id="heroe-titulo" data-reveal style="--d:.08s">
-            <picture class="logo-light">
-              <source media="(max-width: 640px)" srcset="assets/svg/smmb_v.svg">
-              <img class="hero__wordmark" src="assets/svg/smmb_h.svg" alt="Somos mucho más que los de la basura" width="943" height="83">
+      <!-- Escenario visual interactivo de 4 fotografías oficiales -->
+      <div class="hero__visual" data-hero-deck data-reveal style="--d:.14s">
+        <div class="hero__viewport" data-cursor="EXPLORAR">
+          <figure class="hslide is-active" role="img" aria-label="Servicio de recolección domiciliaria">
+            <img src="assets/inicio/hero_1.webp" alt="Servicio de recolección domiciliaria" fetchpriority="high">
+            <figcaption class="hslide__cap">
+              <span class="hslide__label"><i></i>01 · Domiciliaria</span>
+            </figcaption>
+          </figure>
+          <figure class="hslide" role="img" aria-label="Flota de Red Ambiental">
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/inicio/hero_2_responsive.webp">
+              <img src="assets/inicio/hero_2_v2.webp" alt="Flota de Red Ambiental" fetchpriority="high">
             </picture>
-            <picture class="logo-dark">
-              <source media="(max-width: 640px)" srcset="assets/svg/smmb_v-dark.svg">
-              <img class="hero__wordmark" src="assets/svg/smmb_h-dark.svg" alt="Somos mucho más que los de la basura" width="943" height="83">
+            <figcaption class="hslide__cap">
+              <span class="hslide__label"><i></i>02 · Flota de Red Ambiental</span>
+            </figcaption>
+          </figure>
+          <figure class="hslide" role="img" aria-label="Centro Integral de Procesamiento">
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/inicio/hero_3_responsive.webp">
+              <img src="assets/inicio/hero_3.webp" alt="Centro Integral de Procesamiento" fetchpriority="high">
             </picture>
-          </h1>
-          <p class="hero__lead" data-reveal style="--d:.18s">
-            Gestionamos residuos para que <strong>ciudades</strong> enteras amanezcan limpias, <strong>industrias</strong> no se detengan y <strong>empresas</strong> cumplan sus obligaciones ambientales. Todos los días, sin excusas.
-          </p>
+            <figcaption class="hslide__cap">
+              <span class="hslide__label"><i></i>03 · Centro Integral de Procesamiento</span>
+            </figcaption>
+          </figure>
+          <figure class="hslide" role="img" aria-label="Servicio industrial y comercial">
+            <img src="assets/inicio/hero_4.webp" alt="Servicio industrial y comercial" fetchpriority="high">
+            <figcaption class="hslide__cap">
+              <span class="hslide__label"><i></i>04 · Industrial y comercial</span>
+            </figcaption>
+          </figure>
         </div>
 
-        <div class="hero__actions" data-reveal style="--d:.28s">
-          <a class="btn btn--blue" href="https://redambiental.com/contacto" target="_blank" rel="noopener noreferrer" data-magnetic>
-            <span>Solicita información</span>
+        <div class="hero__thumbs" role="group" aria-label="Galería principal">
+          <button type="button" class="hthumb is-active" aria-pressed="true" aria-label="Servicio de recolección domiciliaria">
+            <img src="assets/inicio/hero_1.webp" alt="">
+            <span class="hthumb__num">01</span>
+          </button>
+          <button type="button" class="hthumb" aria-pressed="false" aria-label="Flota de Red Ambiental">
+            <img src="assets/inicio/hero_2_responsive.webp" alt="">
+            <span class="hthumb__num">02</span>
+          </button>
+          <button type="button" class="hthumb" aria-pressed="false" aria-label="Centro Integral de Procesamiento">
+            <img src="assets/inicio/hero_3_responsive.webp" alt="">
+            <span class="hthumb__num">03</span>
+          </button>
+          <button type="button" class="hthumb" aria-pressed="false" aria-label="Servicio industrial y comercial">
+            <img src="assets/inicio/hero_4.webp" alt="">
+            <span class="hthumb__num">04</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Marquesina cinética institucional reactiva al scroll -->
+    <div class="ribbon-band" aria-hidden="true">
+      <div class="ribbon-track">
+        <span>29 años operando en México</span><i>✦</i>
+        <span>+7,000 colaboradores</span><i>✦</i>
+        <span>+40 ciudades</span><i>✦</i>
+        <span>+16,000 clientes</span><i>✦</i>
+        <span>+14M personas beneficiadas</span><i>✦</i>
+        <span>365 días al año</span><i>✦</i>
+        <span>29 años operando en México</span><i>✦</i>
+        <span>+7,000 colaboradores</span><i>✦</i>
+        <span>+40 ciudades</span><i>✦</i>
+        <span>+16,000 clientes</span><i>✦</i>
+        <span>+14M personas beneficiadas</span><i>✦</i>
+        <span>365 días al año</span><i>✦</i>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SOLUCIONES — ARQUITECTURA STICKY SPLIT ============ -->
+  <section class="solutions" id="servicios" aria-labelledby="servicios-titulo">
+    <div class="solutions__grid">
+      <div class="solutions__sticky">
+        <h2 class="solutions__heading" id="servicios-titulo" data-reveal>
+          Un problema. Cuatro soluciones. Un solo proveedor. Desde la calle hasta la disposición final.
+        </h2>
+
+        <div class="solutions__stage" aria-hidden="true">
+          <figure class="sol-photo is-active" style="--card-tone:#84bd00">
+            <img src="assets/inicio/soluciones_1.webp" alt="">
+            <span class="sol-photo__badge"><i></i>01 · Domiciliaria</span>
+          </figure>
+          <figure class="sol-photo" style="--card-tone:#f0ad00">
+            <img src="assets/inicio/soluciones_2.webp" alt="">
+            <span class="sol-photo__badge"><i></i>02 · CIPRES</span>
+          </figure>
+          <figure class="sol-photo" style="--card-tone:#d32f2f">
+            <img src="assets/inicio/soluciones_3.webp" alt="">
+            <span class="sol-photo__badge"><i></i>03 · Residuos peligrosos y RPBI</span>
+          </figure>
+          <figure class="sol-photo" style="--card-tone:#003da5">
+            <img src="assets/inicio/soluciones_4.webp" alt="">
+            <span class="sol-photo__badge"><i></i>04 · Industrial y comercial</span>
+          </figure>
+        </div>
+      </div>
+
+      <div class="solutions__list" aria-label="Servicios de Red Ambiental">
+        <article class="sol-card is-active" style="--card-tone:#84bd00" data-reveal>
+          <span class="sol-card__glow" aria-hidden="true"></span>
+          <div class="sol-card__top">
+            <span class="sol-card__num">01</span>
+            <span class="sol-card__dot" aria-hidden="true"></span>
+          </div>
+          <div class="sol-card__mobile-img">
+            <img src="assets/inicio/soluciones_1.webp" alt="Equipo de recolección domiciliaria" loading="lazy">
+          </div>
+          <h3 class="sol-card__title">Domiciliaria</h3>
+          <p class="sol-card__desc">
+            Hacemos posible que las ciudades amanezcan limpias, todos los días. Rutas optimizadas, personal comprometido y operación continua para que ningún ciudadano tenga que preguntarse si el camión va a pasar. 365 días al año, sin pretextos.
+          </p>
+          <a class="sol-card__link" href="servicios/domiciliaria/" data-cursor="VER">
+            <span>Conocer más</span>
+            <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </article>
+
+        <article class="sol-card" style="--card-tone:#f0ad00" data-reveal>
+          <span class="sol-card__glow" aria-hidden="true"></span>
+          <div class="sol-card__top">
+            <span class="sol-card__num">02</span>
+            <span class="sol-card__dot" aria-hidden="true"></span>
+          </div>
+          <div class="sol-card__mobile-img">
+            <img src="assets/inicio/soluciones_2.webp" alt="Centro Integral de Procesamiento" loading="lazy">
+          </div>
+          <h3 class="sol-card__title">CIPRES</h3>
+          <p class="sol-card__desc">
+            El residuo no desaparece solo. Aquí es donde todo se resuelve. Infraestructura integral para tratamiento, aprovechamiento y disposición final con trazabilidad total y cumplimiento 100% normativo. Sin esto, el resto del sistema no cierra.
+          </p>
+          <a class="sol-card__link" href="servicios/cipres/" data-cursor="VER">
+            <span>Conocer más</span>
+            <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </article>
+
+        <article class="sol-card" style="--card-tone:#d32f2f" data-reveal>
+          <span class="sol-card__glow" aria-hidden="true"></span>
+          <div class="sol-card__top">
+            <span class="sol-card__num">03</span>
+            <span class="sol-card__dot" aria-hidden="true"></span>
+          </div>
+          <div class="sol-card__mobile-img">
+            <img src="assets/inicio/soluciones_3.webp" alt="Tratamiento de residuos peligrosos" loading="lazy">
+          </div>
+          <h3 class="sol-card__title">Residuos peligrosos y RPBI</h3>
+          <p class="sol-card__desc">
+            Donde no hay margen de error, operamos con máxima precisión. Recolección, tratamiento y disposición de residuos peligrosos con cadena de frío, trazabilidad completa y cumplimiento de NOM-052 y NOM-087.
+          </p>
+          <a class="sol-card__link" href="servicios/residuos-peligrosos/" data-cursor="VER">
+            <span>Conocer más</span>
+            <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </article>
+
+        <article class="sol-card" style="--card-tone:#003da5" data-reveal>
+          <span class="sol-card__glow" aria-hidden="true"></span>
+          <div class="sol-card__top">
+            <span class="sol-card__num">04</span>
+            <span class="sol-card__dot" aria-hidden="true"></span>
+          </div>
+          <div class="sol-card__mobile-img">
+            <img src="assets/inicio/soluciones_4.webp" alt="Camión de servicio industrial y comercial" loading="lazy">
+          </div>
+          <h3 class="sol-card__title">Industrial y comercial</h3>
+          <p class="sol-card__desc">
+            Tu operación no se detiene. La nuestra tampoco. Nos integramos a tu cadena productiva para gestionar residuos con eficiencia, control y continuidad. Desde micro generadores hasta grandes industrias. Contamos con la flota más moderna del sector.
+          </p>
+          <a class="sol-card__link" href="servicios/industrial-comercial/" data-cursor="VER">
+            <span>Conocer más</span>
+            <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FLOTILLA — ESCENA STICKY DE CONTINUIDAD ============ -->
+  <div class="flotilla-pin" id="flotillaPin">
+    <div class="flotilla-sticky">
+      <section class="flotilla" id="flotilla" aria-labelledby="flotilla-titulo">
+        <div class="flotilla__head">
+          <p class="flotilla__kicker" id="flotilla-titulo">
+            Cuando el manejo de residuos falla, <strong>todo se detiene</strong>
+          </p>
+          <p class="flotilla__problem">
+            Retrasos, riesgos sanitarios, incumplimiento y pérdida de control operativo
+          </p>
+          <h2 class="flotilla__promise" data-words>
+            Nos encargamos de todo para que tu operación nunca se detenga
+          </h2>
+        </div>
+
+        <div class="flotilla__stage" aria-label="Flota especializada para distintas soluciones de manejo de residuos">
+          <div class="flotilla__convoy">
+            <figure class="truck"><img src="assets/inicio/camion_1.svg" alt="Camión recolector de Red Ambiental" loading="lazy" decoding="async"></figure>
+            <figure class="truck"><img src="assets/inicio/camion_2.svg" alt="Maquinaria especializada para manejo de residuos" loading="lazy" decoding="async"></figure>
+            <figure class="truck"><img src="assets/inicio/camion_3.svg" alt="Unidad de servicio Red Ambiental" loading="lazy" decoding="async"></figure>
+            <figure class="truck"><img src="assets/inicio/camion_4.svg" alt="Camión de servicio industrial Red Ambiental" loading="lazy" decoding="async"></figure>
+          </div>
+          <div class="flotilla__road" aria-hidden="true"><span></span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============ SOLUCIONES OPERATIVAS (CINEMA COMMAND DECK) ============ -->
+  <section class="panel operacion" id="operacion" aria-labelledby="monitoreo-titulo" data-op-deck>
+    <div class="op__bar">
+      <div class="op__pills" role="tablist" aria-label="Soluciones operativas de Red Ambiental">
+        <button type="button" class="op__pill is-active" data-op-idx="0" role="tab" aria-selected="true"><span>01</span> Monitoreo en tiempo real</button>
+        <button type="button" class="op__pill" data-op-idx="1" role="tab" aria-selected="false"><span>02</span> Ruta Maestra</button>
+        <button type="button" class="op__pill" data-op-idx="2" role="tab" aria-selected="false"><span>03</span> Sistema CIPRES</button>
+        <button type="button" class="op__pill" data-op-idx="3" role="tab" aria-selected="false"><span>04</span> Capacitación</button>
+        <button type="button" class="op__pill" data-op-idx="4" role="tab" aria-selected="false"><span>05</span> Contenedores inteligentes</button>
+      </div>
+      <div class="car__nav">
+        <button type="button" class="car__btn" data-op-prev aria-label="Diapositiva anterior"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+        <button type="button" class="car__btn" data-op-next aria-label="Diapositiva siguiente"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+      </div>
+    </div>
+
+    <div class="op__cinema" data-cursor="EXPLORAR">
+      <article class="op__slide is-active" data-op-slide="0">
+        <img src="assets/inicio/monitoreo_1.webp" alt="Centro de monitoreo en tiempo real de Red Ambiental" loading="eager">
+        <div class="op__dock">
+          <p class="op__tag" id="monitoreo-titulo">Monitoreo en tiempo real</p>
+          <h3 class="op__sub">Anticipamos problemas antes de que pasen</h3>
+          <p class="op__desc">Supervisamos operación, rutas y unidades 24/7 para evitar interrupciones.</p>
+        </div>
+      </article>
+
+      <article class="op__slide" data-op-slide="1">
+        <img src="assets/inicio/carruselgde_2.webp" alt="Operador de Red Ambiental en unidad de servicio" loading="lazy">
+        <div class="op__dock">
+          <p class="op__tag">Ruta Maestra</p>
+          <p class="op__desc">Cada operador cuenta con la capacitación, las herramientas y el respaldo necesarios para brindar un servicio seguro, eficiente y confiable todos los días.</p>
+        </div>
+      </article>
+
+      <article class="op__slide" data-op-slide="2">
+        <img src="assets/inicio/carruselgde_3.webp" alt="Operación del Centro Integral de Procesamiento de Red Ambiental" loading="lazy">
+        <div class="op__dock">
+          <p class="op__tag">Sistema CIPRES</p>
+          <h3 class="op__sub">Trazabilidad real, no supuestos</h3>
+          <p class="op__desc">Controlamos el tratamiento y disposición de residuos con información en tiempo real.</p>
+        </div>
+      </article>
+
+      <article class="op__slide" data-op-slide="3">
+        <img src="assets/inicio/carruselgde_4.webp" alt="Centro de capacitación de Red Ambiental" loading="lazy">
+        <div class="op__dock">
+          <p class="op__tag">Capacitación</p>
+          <h3 class="op__sub">Se entrena antes de salir a operar</h3>
+          <p class="op__desc">Simulamos condiciones reales para reducir errores en campo.</p>
+        </div>
+      </article>
+
+      <article class="op__slide" data-op-slide="4">
+        <img src="assets/inicio/carruselgde_5.webp" alt="Solución de contenedores inteligentes de Red Ambiental" loading="lazy">
+        <div class="op__dock">
+          <p class="op__tag">Contenedores inteligentes</p>
+          <h3 class="op__sub">Menos recorridos, más eficiencia</h3>
+          <p class="op__desc">Optimizamos la recolección desde el origen.</p>
+        </div>
+      </article>
+
+      <div class="op__progress" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+
+  <!-- ============ IMPACTO — CORTINA CLIP-PATH INSTITUCIONAL ============ -->
+  <section class="impact-wrap" id="impacto" aria-labelledby="impacto-titulo">
+    <div class="impact-stage" id="impactStage">
+      <div class="impacto__top">
+        <div class="impacto__copy" data-reveal>
+          <h2 class="impacto__eyebrow" id="impacto-titulo">29 años operando.</h2>
+          <p class="impacto__headline">La confianza se construye todos los días.</p>
+          <p class="impacto__desc">
+            Somos una de las principales empresas ambientales de México. Los números son consecuencia de hacer bien el trabajo, todos los días.
+          </p>
+        </div>
+        <div data-reveal style="--d:.12s">
+          <a class="btn btn--light" href="quienes-somos/" data-magnetic data-cursor="VER">
+            <span>Conocer más</span>
             <svg class="btn__ico" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ============ SOLUCIONES / SERVICIOS ============ -->
-  <section class="panel servicios" id="servicios" aria-labelledby="servicios-titulo" data-car>
-    <header class="sec__head" data-reveal>
-      <div class="sec__head-text">
-        <h2 class="sec__t sec__t--green" id="servicios-titulo">
-          Un problema. Cuatro soluciones. Un solo proveedor. Desde la calle hasta la disposición final.
-        </h2>
+      <div class="stats__bento" aria-label="Cifras de impacto de Red Ambiental">
+        <article class="mcard mcard--wide" data-reveal>
+          <img class="mcard__ico" src="assets/inicio/datos_1.svg" alt="" aria-hidden="true" loading="lazy">
+          <strong class="mcard__num" data-count="29">29</strong>
+          <span class="mcard__txt">años operando en México</span>
+        </article>
+
+        <article class="mcard mcard--wide" data-reveal style="--d:.06s">
+          <img class="mcard__ico" src="assets/inicio/datos_5.svg" alt="" aria-hidden="true" loading="lazy">
+          <strong class="mcard__num" data-count="14" data-prefix="+" data-suffix="M">+14M</strong>
+          <span class="mcard__txt">personas beneficiadas</span>
+        </article>
+
+        <article class="mcard" data-reveal style="--d:.12s">
+          <img class="mcard__ico" src="assets/inicio/datos_2.svg" alt="" aria-hidden="true" loading="lazy">
+          <strong class="mcard__num" data-count="7000" data-prefix="+" data-format="comma">+7,000</strong>
+          <span class="mcard__txt">colaboradores</span>
+        </article>
+
+        <article class="mcard" data-reveal style="--d:.18s">
+          <img class="mcard__ico" src="assets/inicio/datos_3.svg" alt="" aria-hidden="true" loading="lazy">
+          <strong class="mcard__num" data-count="40" data-prefix="+">+40</strong>
+          <span class="mcard__txt">ciudades donde tenemos presencia</span>
+        </article>
+
+        <article class="mcard" data-reveal style="--d:.24s">
+          <img class="mcard__ico" src="assets/inicio/datos_4.svg" alt="" aria-hidden="true" loading="lazy">
+          <strong class="mcard__num" data-count="16000" data-prefix="+" data-format="comma">+16,000</strong>
+          <span class="mcard__txt">clientes</span>
+        </article>
       </div>
-      <div class="car__nav servicios__nav" aria-label="Controles de servicios">
-        <button type="button" class="car__btn" data-dir="-1" aria-label="Servicio anterior">
-          <svg aria-hidden="true"><use href="#i-prev"/></svg>
-        </button>
-        <button type="button" class="car__btn" data-dir="1" aria-label="Servicio siguiente">
-          <svg aria-hidden="true"><use href="#i-next"/></svg>
-        </button>
-      </div>
-    </header>
-
-    <div class="servicios__grid car__track" aria-label="Servicios de Red Ambiental">
-      <article class="scard" data-reveal style="--d:.00s; --card-tone: #84bd00">
-        <span class="scard__glow" aria-hidden="true"></span>
-        <div class="scard__media">
-          <img src="assets/inicio/soluciones_1.webp" alt="Equipo de recolección domiciliaria" loading="lazy">
-          <span class="scard__idx">01</span>
-        </div>
-        <div class="scard__body">
-          <h3 class="scard__name"><span class="scard__dot" aria-hidden="true"></span>Domiciliaria</h3>
-          <p class="scard__desc">
-            Hacemos posible que las ciudades amanezcan limpias, todos los días. Rutas optimizadas, personal comprometido y operación continua para que ningún ciudadano tenga que preguntarse si el camión va a pasar. 365 días al año, sin pretextos.
-          </p>
-          <a class="scard__link" href="https://redambiental.com/servicios/domiciliaria" target="_blank" rel="noopener noreferrer">
-            <span>Conocer más</span>
-            <svg aria-hidden="true"><use href="#i-arrow"/></svg>
-          </a>
-        </div>
-      </article>
-
-      <article class="scard" data-reveal style="--d:.08s; --card-tone: #f0ad00">
-        <span class="scard__glow" aria-hidden="true"></span>
-        <div class="scard__media">
-          <img src="assets/inicio/soluciones_2.webp" alt="Centro Integral de Procesamiento" loading="lazy">
-          <span class="scard__idx">02</span>
-        </div>
-        <div class="scard__body">
-          <h3 class="scard__name"><span class="scard__dot" aria-hidden="true"></span>CIPRES</h3>
-          <p class="scard__desc">
-            El residuo no desaparece solo. Aquí es donde todo se resuelve. Infraestructura integral para tratamiento, aprovechamiento y disposición final con trazabilidad total y cumplimiento 100% normativo. Sin esto, el resto del sistema no cierra.
-          </p>
-          <a class="scard__link" href="https://redambiental.com/servicios/cipres" target="_blank" rel="noopener noreferrer">
-            <span>Conocer más</span>
-            <svg aria-hidden="true"><use href="#i-arrow"/></svg>
-          </a>
-        </div>
-      </article>
-
-      <article class="scard" data-reveal style="--d:.16s; --card-tone: #e03c31">
-        <span class="scard__glow" aria-hidden="true"></span>
-        <div class="scard__media">
-          <img src="assets/inicio/soluciones_3.webp" alt="Tratamiento de residuos peligrosos" loading="lazy">
-          <span class="scard__idx">03</span>
-        </div>
-        <div class="scard__body">
-          <h3 class="scard__name"><span class="scard__dot" aria-hidden="true"></span>Residuos peligrosos y RPBI</h3>
-          <p class="scard__desc">
-            Donde no hay margen de error, operamos con máxima precisión. Recolección, tratamiento y disposición de residuos peligrosos con cadena de frío, trazabilidad completa y cumplimiento de NOM-052 y NOM-087.
-          </p>
-          <a class="scard__link" href="https://redambiental.com/servicios/residuos-peligrosos" target="_blank" rel="noopener noreferrer">
-            <span>Conocer más</span>
-            <svg aria-hidden="true"><use href="#i-arrow"/></svg>
-          </a>
-        </div>
-      </article>
-
-      <article class="scard" data-reveal style="--d:.24s; --card-tone: #003da5">
-        <span class="scard__glow" aria-hidden="true"></span>
-        <div class="scard__media">
-          <img src="assets/inicio/soluciones_4.webp" alt="Camión de servicio industrial y comercial" loading="lazy">
-          <span class="scard__idx">04</span>
-        </div>
-        <div class="scard__body">
-          <h3 class="scard__name"><span class="scard__dot" aria-hidden="true"></span>Industrial y comercial</h3>
-          <p class="scard__desc">
-            Tu operación no se detiene. La nuestra tampoco. Nos integramos a tu cadena productiva para gestionar residuos con eficiencia, control y continuidad. Desde micro generadores hasta grandes industrias. Contamos con la flota más moderna del sector.
-          </p>
-          <a class="scard__link" href="https://redambiental.com/servicios/industrial-comercial" target="_blank" rel="noopener noreferrer">
-            <span>Conocer más</span>
-            <svg aria-hidden="true"><use href="#i-arrow"/></svg>
-          </a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ============ FLOTILLA / CONTINUIDAD OPERATIVA ============ -->
-  <section class="panel flotilla" id="flotilla" aria-labelledby="flotilla-titulo">
-    <div class="flotilla__head">
-      <p class="flotilla__kicker" id="flotilla-titulo" data-reveal>
-        Cuando el manejo de residuos falla, <strong>todo se detiene</strong>
-      </p>
-      <p class="flotilla__problem" data-reveal style="--d:.1s">
-        Retrasos, riesgos sanitarios, incumplimiento y pérdida de control operativo
-      </p>
-      <h2 class="flotilla__promise" data-words>
-        Nos encargamos de todo para que tu operación nunca se detenga
-      </h2>
-    </div>
-
-    <div class="flotilla__stage" aria-label="Flota especializada para distintas soluciones de manejo de residuos">
-      <div class="flotilla__convoy" id="flotillaConvoy">
-        <figure class="truck" style="--ti:0">
-          <img src="assets/inicio/camion_1.svg" alt="Camión recolector de Red Ambiental" loading="lazy" decoding="async">
-        </figure>
-        <figure class="truck" style="--ti:1">
-          <img src="assets/inicio/camion_2.svg" alt="Maquinaria especializada para manejo de residuos" loading="lazy" decoding="async">
-        </figure>
-        <figure class="truck" style="--ti:2">
-          <img src="assets/inicio/camion_3.svg" alt="Unidad de servicio Red Ambiental" loading="lazy" decoding="async">
-        </figure>
-        <figure class="truck" style="--ti:3">
-          <img src="assets/inicio/camion_4.svg" alt="Camión de servicio industrial Red Ambiental" loading="lazy" decoding="async">
-        </figure>
-      </div>
-      <div class="flotilla__road" aria-hidden="true"><span></span></div>
-    </div>
-  </section>
-
-  <!-- ============ SOLUCIONES OPERATIVAS / MONITOREO ============ -->
-  <section class="panel operacion" id="operacion" aria-labelledby="monitoreo-titulo">
-    <div class="op__layout" aria-label="Soluciones operativas de Red Ambiental" data-op-deck>
-      <!-- Columna izquierda: capítulos interactivos -->
-      <div class="op__rail">
-        <div class="op__controls">
-          <span class="op__counter" id="opCounter">01 / 05</span>
-          <div class="car__nav">
-            <button type="button" class="car__btn" data-op-prev aria-label="Diapositiva anterior">
-              <svg aria-hidden="true"><use href="#i-prev"/></svg>
-            </button>
-            <button type="button" class="car__btn" data-op-next aria-label="Diapositiva siguiente">
-              <svg aria-hidden="true"><use href="#i-next"/></svg>
-            </button>
-          </div>
-        </div>
-
-        <div class="op__list" role="tablist" aria-label="Soluciones operativas de Red Ambiental">
-          <article class="op__item is-active" data-op-idx="0" role="tab" aria-selected="true" tabindex="0">
-            <span class="op__prog" aria-hidden="true"><i></i></span>
-            <div class="op__item-head">
-              <span class="op__num">01</span>
-              <p class="op__label" id="monitoreo-titulo">Monitoreo en tiempo real</p>
-            </div>
-            <div class="op__item-body">
-              <h3 class="op__sub">Anticipamos problemas antes de que pasen</h3>
-              <p class="op__desc">Supervisamos operación, rutas y unidades 24/7 para evitar interrupciones.</p>
-            </div>
-          </article>
-
-          <article class="op__item" data-op-idx="1" role="tab" aria-selected="false" tabindex="0">
-            <span class="op__prog" aria-hidden="true"><i></i></span>
-            <div class="op__item-head">
-              <span class="op__num">02</span>
-              <p class="op__label">Ruta Maestra</p>
-            </div>
-            <div class="op__item-body">
-              <p class="op__desc">Cada operador cuenta con la capacitación, las herramientas y el respaldo necesarios para brindar un servicio seguro, eficiente y confiable todos los días.</p>
-            </div>
-          </article>
-
-          <article class="op__item" data-op-idx="2" role="tab" aria-selected="false" tabindex="0">
-            <span class="op__prog" aria-hidden="true"><i></i></span>
-            <div class="op__item-head">
-              <span class="op__num">03</span>
-              <p class="op__label">Sistema CIPRES</p>
-            </div>
-            <div class="op__item-body">
-              <h3 class="op__sub">Trazabilidad real, no supuestos</h3>
-              <p class="op__desc">Controlamos el tratamiento y disposición de residuos con información en tiempo real.</p>
-            </div>
-          </article>
-
-          <article class="op__item" data-op-idx="3" role="tab" aria-selected="false" tabindex="0">
-            <span class="op__prog" aria-hidden="true"><i></i></span>
-            <div class="op__item-head">
-              <span class="op__num">04</span>
-              <p class="op__label">Capacitación</p>
-            </div>
-            <div class="op__item-body">
-              <h3 class="op__sub">Se entrena antes de salir a operar</h3>
-              <p class="op__desc">Simulamos condiciones reales para reducir errores en campo.</p>
-            </div>
-          </article>
-
-          <article class="op__item" data-op-idx="4" role="tab" aria-selected="false" tabindex="0">
-            <span class="op__prog" aria-hidden="true"><i></i></span>
-            <div class="op__item-head">
-              <span class="op__num">05</span>
-              <p class="op__label">Contenedores inteligentes</p>
-            </div>
-            <div class="op__item-body">
-              <h3 class="op__sub">Menos recorridos, más eficiencia</h3>
-              <p class="op__desc">Optimizamos la recolección desde el origen.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <!-- Columna derecha: visor fotográfico de gran formato -->
-      <div class="op__stage" id="opStage">
-        <figure class="op__slide is-active" data-op-slide="0">
-          <img src="assets/inicio/monitoreo_1.webp" alt="Centro de monitoreo en tiempo real de Red Ambiental" loading="eager">
-        </figure>
-        <figure class="op__slide" data-op-slide="1">
-          <img src="assets/inicio/carruselgde_2.webp" alt="Operador de Red Ambiental en unidad de servicio" loading="lazy">
-        </figure>
-        <figure class="op__slide" data-op-slide="2">
-          <img src="assets/inicio/carruselgde_3.webp" alt="Operación del Centro Integral de Procesamiento de Red Ambiental" loading="lazy">
-        </figure>
-        <figure class="op__slide" data-op-slide="3">
-          <img src="assets/inicio/carruselgde_4.webp" alt="Centro de capacitación de Red Ambiental" loading="lazy">
-        </figure>
-        <figure class="op__slide" data-op-slide="4">
-          <img src="assets/inicio/carruselgde_5.webp" alt="Solución de contenedores inteligentes de Red Ambiental" loading="lazy">
-        </figure>
-
-        <div class="op__dots" role="tablist" aria-label="Páginas del carrusel">
-          <button type="button" class="op__dot is-active" data-op-dot="0" aria-label="Monitoreo en tiempo real"></button>
-          <button type="button" class="op__dot" data-op-dot="1" aria-label="Ruta Maestra"></button>
-          <button type="button" class="op__dot" data-op-dot="2" aria-label="Sistema CIPRES"></button>
-          <button type="button" class="op__dot" data-op-dot="3" aria-label="Capacitación"></button>
-          <button type="button" class="op__dot" data-op-dot="4" aria-label="Contenedores inteligentes"></button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ IMPACTO / CIFRAS ============ -->
-  <section class="panel impacto" id="impacto" aria-labelledby="impacto-titulo">
-    <div class="impacto__top">
-      <div class="impacto__copy" data-reveal>
-        <h2 class="impacto__eyebrow" id="impacto-titulo">29 años operando.</h2>
-        <p class="impacto__headline">La confianza se construye todos los días.</p>
-        <p class="impacto__desc">
-          Somos una de las principales empresas ambientales de México. Los números son consecuencia de hacer bien el trabajo, todos los días.
-        </p>
-      </div>
-      <div class="impacto__cta" data-reveal style="--d:.12s">
-        <a class="btn btn--blue" href="https://redambiental.com/quienes-somos" target="_blank" rel="noopener noreferrer" data-magnetic>
-          <span>Conocer más</span>
-          <svg class="btn__ico" aria-hidden="true"><use href="#i-arrow"/></svg>
-        </a>
-      </div>
-    </div>
-
-    <div class="stats__grid" aria-label="Cifras de impacto de Red Ambiental">
-      <article class="mcard" data-reveal style="--d:.00s">
-        <span class="scard__glow" aria-hidden="true"></span>
-        <img class="mcard__ico" src="assets/inicio/datos_1.svg" alt="" aria-hidden="true" loading="lazy">
-        <strong class="mcard__num" data-count="29">29</strong>
-        <span class="mcard__txt">años operando en México</span>
-      </article>
-
-      <article class="mcard" data-reveal style="--d:.06s">
-        <span class="scard__glow" aria-hidden="true"></span>
-        <img class="mcard__ico" src="assets/inicio/datos_2.svg" alt="" aria-hidden="true" loading="lazy">
-        <strong class="mcard__num" data-count="7000" data-prefix="+" data-format="comma">+7,000</strong>
-        <span class="mcard__txt">colaboradores</span>
-      </article>
-
-      <article class="mcard" data-reveal style="--d:.12s">
-        <span class="scard__glow" aria-hidden="true"></span>
-        <img class="mcard__ico" src="assets/inicio/datos_3.svg" alt="" aria-hidden="true" loading="lazy">
-        <strong class="mcard__num" data-count="40" data-prefix="+">+40</strong>
-        <span class="mcard__txt">ciudades donde tenemos presencia</span>
-      </article>
-
-      <article class="mcard" data-reveal style="--d:.18s">
-        <span class="scard__glow" aria-hidden="true"></span>
-        <img class="mcard__ico" src="assets/inicio/datos_4.svg" alt="" aria-hidden="true" loading="lazy">
-        <strong class="mcard__num" data-count="16000" data-prefix="+" data-format="comma">+16,000</strong>
-        <span class="mcard__txt">clientes</span>
-      </article>
-
-      <article class="mcard" data-reveal style="--d:.24s">
-        <span class="scard__glow" aria-hidden="true"></span>
-        <img class="mcard__ico" src="assets/inicio/datos_5.svg" alt="" aria-hidden="true" loading="lazy">
-        <strong class="mcard__num" data-count="14" data-prefix="+" data-suffix="M">+14M</strong>
-        <span class="mcard__txt">personas beneficiadas</span>
-      </article>
     </div>
   </section>
 
@@ -608,40 +576,40 @@
             <button type="button" class="mfilter" data-map-filter="domiciliaria" aria-pressed="false">
               <img class="mfilter__pin" src="assets/compartidos/m_verde.svg" alt="" aria-hidden="true">
               <span class="mfilter__name">Domiciliaria</span>
-              <span class="mfilter__count" data-count-tipo="domiciliaria">24</span>
+              <span class="mfilter__count">24</span>
             </button>
           </li>
           <li>
             <button type="button" class="mfilter" data-map-filter="industrial" aria-pressed="false">
               <img class="mfilter__pin" src="assets/compartidos/m_azul.svg" alt="" aria-hidden="true">
               <span class="mfilter__name">Industrial y comercial</span>
-              <span class="mfilter__count" data-count-tipo="industrial">8</span>
+              <span class="mfilter__count">8</span>
             </button>
           </li>
           <li>
             <button type="button" class="mfilter" data-map-filter="residuos" aria-pressed="false">
               <img class="mfilter__pin" src="assets/compartidos/m_rojo.svg" alt="" aria-hidden="true">
               <span class="mfilter__name">Residuos peligrosos</span>
-              <span class="mfilter__count" data-count-tipo="residuos">16</span>
+              <span class="mfilter__count">16</span>
             </button>
           </li>
           <li>
             <button type="button" class="mfilter" data-map-filter="cipres" aria-pressed="false">
               <img class="mfilter__pin" src="assets/compartidos/m_amarillo.svg" alt="" aria-hidden="true">
               <span class="mfilter__name">Centro Integral de Procesamiento de Residuos (CIPRES)</span>
-              <span class="mfilter__count" data-count-tipo="cipres">8</span>
+              <span class="mfilter__count">8</span>
             </button>
           </li>
         </ul>
 
-        <!-- Ficha de detalle al seleccionar un marcador del mapa -->
         <div class="mapa__detail" id="mapDetail" aria-live="polite"></div>
       </aside>
 
-      <div class="mapa__canvas" id="mapCanvas" data-reveal style="--d:.1s">
+      <div class="mapa__canvas" data-reveal style="--d:.1s">
         <div class="mapa__viewport">
           <img class="mapa__img" src="assets/inicio/mapa-base.svg" alt="Mapa de México con presencia de los servicios de Red Ambiental" width="1034" height="653" loading="lazy">
-          <div class="mapa__pins" id="mapPins"></div>
+          <svg class="mapa__arcs" id="mapArcs" viewBox="0 0 1034 653" aria-hidden="true"></svg>
+          <div class="mapa__pins" id="mapPins" data-base=""></div>
         </div>
       </div>
     </div>
@@ -654,12 +622,11 @@
     </div>
 
     <div class="video__frame" data-reveal style="--d:.08s">
-      <button class="video__btn" type="button" id="videoTrigger" aria-label="Reproducir video de Red Ambiental">
+      <button class="video__btn" type="button" data-yt="UJIawkm2024" data-cursor="PLAY" aria-label="Reproducir video de Red Ambiental">
         <span class="video__glare" aria-hidden="true"></span>
         <img class="video__poster" src="assets/inicio/video.webp" alt="Somos mucho más que los de la basura" loading="lazy">
         <span class="video__play" aria-hidden="true">
-          <img class="video__play-orig" src="assets/inicio/play.webp" alt="" loading="lazy">
-          <svg class="video__play-ico" aria-hidden="true"><use href="#i-play"/></svg>
+          <svg class="video__play-ico"><use href="#i-play"/></svg>
         </span>
       </button>
     </div>
@@ -712,7 +679,7 @@
         <em>Nosotros nos encargamos.</em>
       </p>
       <div class="closing__actions">
-        <a class="btn btn--light" href="https://redambiental.com/contacto" target="_blank" rel="noopener noreferrer" data-magnetic>
+        <a class="btn btn--light" href="contacto/" data-magnetic data-cursor="IR">
           <span>Solicita información</span>
           <svg class="btn__ico" aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
@@ -726,7 +693,7 @@
 <footer class="footer">
   <div class="footer__top">
     <div class="footer__brand-col">
-      <a href="#inicio" class="footer__logo-link" aria-label="Red Ambiental, ir a Inicio">
+      <a href="index.html" aria-label="Red Ambiental, ir a Inicio">
         <img class="footer__logo logo-light" src="assets/svg/logo.svg" alt="Red Ambiental" width="128" height="64">
         <img class="footer__logo logo-dark" src="assets/svg/logo-dark.svg" alt="Red Ambiental" width="128" height="64">
       </a>
@@ -742,23 +709,23 @@
     </div>
 
     <nav class="footer__nav" aria-label="Navegación del pie de página">
-      <a href="#inicio">Inicio</a>
-      <a href="https://redambiental.com/quienes-somos" target="_blank" rel="noopener noreferrer">Quiénes somos</a>
-      <a href="https://redambiental.com/trabaja-con-nosotros" target="_blank" rel="noopener noreferrer">Trabaja con nosotros</a>
-      <a href="https://redambiental.com/servicios/domiciliaria" target="_blank" rel="noopener noreferrer">Domiciliaria</a>
-      <a href="https://redambiental.com/servicios/cipres" target="_blank" rel="noopener noreferrer">CIPRES</a>
-      <a href="https://redambiental.com/servicios/residuos-peligrosos" target="_blank" rel="noopener noreferrer">Residuos peligrosos</a>
-      <a href="https://redambiental.com/servicios/industrial-comercial" target="_blank" rel="noopener noreferrer">Industrial y Comercial</a>
-      <a href="https://redambiental.com/social-y-ambiental" target="_blank" rel="noopener noreferrer">Social y ambiental</a>
-      <a href="https://redambiental.com/noticias" target="_blank" rel="noopener noreferrer">Noticias</a>
-      <a href="https://redambiental.com/contacto" target="_blank" rel="noopener noreferrer">Contáctanos</a>
+      <a href="index.html">Inicio</a>
+      <a href="quienes-somos/">Quiénes somos</a>
+      <a href="trabaja-con-nosotros/">Trabaja con nosotros</a>
+      <a href="servicios/domiciliaria/">Domiciliaria</a>
+      <a href="servicios/cipres/">CIPRES</a>
+      <a href="servicios/residuos-peligrosos/">Residuos peligrosos</a>
+      <a href="servicios/industrial-comercial/">Industrial y Comercial</a>
+      <a href="social-y-ambiental/">Social y ambiental</a>
+      <a href="noticias/">Noticias</a>
+      <a href="contacto/">Contáctanos</a>
     </nav>
 
     <div class="footer__legal">
       <p class="footer__legal-title">Aviso legal</p>
-      <a href="https://redambiental.com/aviso-de-privacidad" target="_blank" rel="noopener noreferrer">Aviso de Privacidad</a>
-      <a href="https://redambiental.com/terminos-y-condiciones" target="_blank" rel="noopener noreferrer">Términos y Condiciones</a>
-      <a href="https://redambiental.com/politicas" target="_blank" rel="noopener noreferrer">Políticas</a>
+      <a href="aviso-de-privacidad/">Aviso de Privacidad</a>
+      <a href="terminos-y-condiciones/">Términos y Condiciones</a>
+      <a href="politicas/">Políticas</a>
       <button type="button" class="footer__cookie-btn" id="cookieOpen">Configurar cookies</button>
     </div>
   </div>
@@ -772,7 +739,6 @@
   </div>
 </footer>
 
-<!-- ============ VISOR DE VIDEO (LIGHTBOX) ============ -->
 <dialog class="lb" id="videoDialog" aria-label="Video de Red Ambiental">
   <button type="button" class="lb__close" id="videoClose" aria-label="Cerrar video">
     <svg aria-hidden="true"><use href="#i-close"/></svg>
@@ -780,17 +746,14 @@
   <div class="lb__stage" id="videoStage"></div>
 </dialog>
 
-<!-- ============ AVISO DE COOKIES ============ -->
 <aside class="cookie" id="cookieBar" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
-  <div class="cookie__ico" aria-hidden="true">
-    <svg><use href="#i-cookie"/></svg>
-  </div>
+  <div class="cookie__ico" aria-hidden="true"><svg><use href="#i-cookie"/></svg></div>
   <div class="cookie__msg">
     <span>Usamos Google Analytics y cookies analíticas para medir las visitas desde tu entrada al sitio, salvo que las rechaces. Puedes cambiar tu elección en «Configurar cookies» al pie de página.</span>
-    <a class="cookie__link" href="https://redambiental.com/terminos-y-condiciones" target="_blank" rel="noopener noreferrer">Consulta nuestra Política de Cookies.</a>
+    <a class="cookie__link" href="terminos-y-condiciones/">Consulta nuestra Política de Cookies.</a>
   </div>
   <div class="cookie__actions">
-    <button type="button" class="btn btn--ghost btn--sm" id="cookieReject">Rechazar</button>
+    <button type="button" class="btn btn--outline btn--sm" id="cookieReject">Rechazar</button>
     <button type="button" class="btn btn--blue btn--sm" id="cookieAccept">Aceptar</button>
   </div>
 </aside>
