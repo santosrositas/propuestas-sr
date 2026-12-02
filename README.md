@@ -1,21 +1,29 @@
-# Propuestas SR — Red Ambiental
+# Propuestas SR — Rediseño Integral Red Ambiental
 
-Propuesta de rediseño web para [Red Ambiental](https://redambiental.com/), desarrollada por **Santos Rositas** en HTML, CSS y JavaScript puros (sin frameworks), conservando el 100% del contenido editorial, logotipos, fotografía, video institucional y datos reales de ubicación del sitio original.
+Propuesta de rediseño integral multipágina (13 páginas completas) para [Red Ambiental](https://redambiental.com/), construida por **Santos Rositas** en HTML, CSS y JavaScript puros.
 
-## Características
+## Vista en vivo
 
-- **100% fidelidad editorial:** Todas las secciones, textos, enlaces, cifras, avisos legales y aviso de cookies del sitio original intactos.
-- **Identidad y diseño:** Sistema de superficies en capas, paneles arquitectónicos redondeados, tipografía `IBM Plex Sans` + `IBM Plex Mono`, y cambio claro/oscuro con transición circular (`View Transitions API`).
-- **Interacción y motion:**
-  - Galería interactiva de 4 pilares en el Hero + lienzo ambiental de puntos reactivo al cursor.
-  - Navegación flotante translúcida con píldora deslizante, menús desplegables accesibles y barra de progreso de lectura.
-  - Botones cápsula magnéticos con relleno ascendente líquido.
-  - Escena de flotilla reactiva al scroll con manifiesto iluminado palabra por palabra.
-  - Deck interactivo de soluciones operativas (5 capítulos con barra de progreso y navegación táctil).
-  - Cifras de impacto con contadores tabulares animados.
-  - Mapa nacional interactivo con las 56 unidades operativas reales de Red Ambiental, filtros por división y enlace directo a Google Maps.
-  - Visor nativo `<dialog>` para el video institucional y aviso de cookies configurable.
+- **GitHub Pages:** https://santosrositas.github.io/propuestas-sr/
 
-## Despliegue
+## Páginas rediseñadas
 
-Sitio estático listo para desplegar directamente en **Cloudflare Pages** o **GitHub Pages** desde la raíz del repositorio (`/`).
+1. `index.html` — Inicio (Hero asimétrico interactivo, marquesina cinética, soluciones sticky split, escena sticky de flotilla, deck cinema de operación, impacto con apertura en `clip-path`, mapa nacional interactivo con 56 unidades y arcos SVG, video lightbox y app).
+2. `quienes-somos/` — Historia, cifras, certificaciones, informes y cultura.
+3. `trabaja-con-nosotros/` — Cultura, vacantes y reconocimiento Great Place to Work® 2026.
+4. `servicios/domiciliaria/` — Recolección domiciliaria y limpieza urbana.
+5. `servicios/cipres/` — Centro Integral de Procesamiento de Residuos.
+6. `servicios/residuos-peligrosos/` — Residuos peligrosos y RPBI (NOM-052 y NOM-087).
+7. `servicios/industrial-comercial/` — Soluciones integrales para industrias y comercios.
+8. `social-y-ambiental/` — Compromiso, reportes de sostenibilidad y programas.
+9. `noticias/` — Sala de noticias con fotografías oficiales.
+10. `contacto/` — Atención directa y formulario de solicitud.
+11. `aviso-de-privacidad/` — Aviso de privacidad con tabla de contenidos sticky.
+12. `terminos-y-condiciones/` — Términos y condiciones y política de cookies.
+13. `politicas/` — Políticas institucionales.
+
+## Identidad y estándar técnico
+
+- **100% paleta institucional:** Azul `#003DA5`, Azul Profundo `#082B67`, Verde Eco `#84BD00` y blanco arquitectónico (cero controles negros genéricos).
+- **Modo claro/oscuro** con transición circular (`View Transitions API`) y transiciones fluidas entre páginas (`@view-transition`).
+- **Cursor institucional interactivo** en escritorio, botones magnéticos líquidos, acordeones FAQ y formularios validados.
